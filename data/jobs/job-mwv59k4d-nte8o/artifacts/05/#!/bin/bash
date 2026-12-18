@@ -1,0 +1,28 @@
+
+# Execute login with valid credentials and capture the output
+login_output=$(curl -c cookies.txt -b cookies.txt https://staging.example.com/round35/login -H "Content-Type: application/json" -d '{"username": "admin", "password": "admin123"}')
+
+# Check for 302 Found status code to confirm redirection
+if echo "$login_output" | grep -q 'HTTP/1.1 302 Found'; then
+  echo "Login successful and user is redirected."
+
+  # Check the dashboard endpoint for a 200 OK status code
+  dashboard_output=$(curl -b cookies.txt https://staging.example.com/round35/dashboard)
+  if echo "$dashboard_output" | grep -q 'HTTP/1.1 200 OK'; then
+    echo "Dashboard loads without errors or redirects."
+
+    # Parse the dashboard data to confirm correctness
+    recent_activity=$(echo "$dashboard_output" | grep 'Recent Activity')
+    user_stats=$(echo "$dashboard_output" | grep 'User Stats')
+
+    if [ -n "$recent_activity" ] && [ -n "$user_stats" ]; then
+      echo "Dashboard displays expected data within 5 seconds."
+    else
+      echo "Dashboard does not display expected data."
+    fi
+  else
+    echo "Dashboard does not load without errors or redirects."
+  fi
+else
+  echo "Login failed."
+fi

@@ -1,0 +1,10 @@
+﻿import fs from "node:fs";
+import { makePlan } from "./lib/planner.mjs";
+const cfg = JSON.parse(fs.readFileSync("config.json","utf8"));
+const t0 = Date.now();
+const r = await makePlan("A Node CLI that converts a CSV file to JSON, with tests and a README", cfg);
+console.log("elapsed_s", Math.round((Date.now()-t0)/1000));
+console.log("degraded", r.degraded);
+console.log("title:", r.plan.title);
+console.log("assumptions:", r.plan.assumptions);
+for (const s of r.plan.steps) console.log(` ${s.n}. ${s.title} | acceptance: ${s.acceptance}`);

@@ -1,0 +1,44 @@
+{
+  "plan": {
+    "title": "Smoke Test Round 35",
+    "assumptions": [
+      "The system is deployed and accessible",
+      "Round 35 is the target version",
+      "Smoke test criteria are predefined"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Check Build Status",
+        "detail": "Verify Round 35 build is successfully deployed and accessible via the staging environment URL: https://staging.example.com/round35",
+        "acceptance": "Deployment status shows green and the URL returns HTTP 200 OK"
+      },
+      {
+        "n": 2,
+        "title": "Perform Basic CRUD Operations",
+        "detail": "Create, read, update, and delete a test record in the Round 35 system (e.g., create a new user with name 'SmokeTestUser')",
+        "acceptance": "CRUD operations complete without errors and the record appears/disappears in the system as expected"
+      },
+      {
+        "n": 3,
+        "title": "Test Data Export Feature",
+        "detail": "Initiate data export for Round 35 and verify the downloaded file contains the expected dataset (e.g., CSV with 1000 records)",
+        "acceptance": "Export process completes within 30 seconds and downloaded file contains 1000 records"
+      },
+      {
+        "n": 4,
+        "title": "Test Login Functionality",
+        "detail": "Execute login with valid credentials (e.g., admin/admin123) and check if the user is redirected to the dashboard",
+        "acceptance": "User successfully logs in and dashboard loads without errors or redirects"
+      },
+      {
+        "n": 5,
+        "title": "Validate Dashboard Display",
+        "detail": "Confirm dashboard displays expected data (e.g., recent activity, user stats) for Round 35",
+        "acceptance": "Dashboard shows correct data within 5 seconds and no UI errors are present"
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Smoke Test Round 35\",\"assumptions\":[\"The system is deployed and accessible\",\"Round 35 is the target version\",\"Smoke test criteria are predefined\"],\"steps\":[{\"title\":\"Check Build Status\",\"detail\":\"Verify Round 35 build is successfully deployed and accessible via the staging environment URL: https://staging.example.com/round35\",\"acceptance\":\"Deployment status shows green and the URL returns HTTP 200 OK\"},{\"title\":\"Test Login Functionality\",\"detail\":\"Execute login with valid credentials (e.g., admin/admin123) and check if the user is redirected to the dashboard\",\"acceptance\":\"User successfully logs in and dashboard loads without errors or redirects\"},{\"title\":\"Validate Dashboard Display\",\"detail\":\"Confirm dashboard displays expected data (e.g., recent activity, user stats) for Round 35\",\"acceptance\":\"Dashboard shows correct data within 5 seconds and no UI errors are present\"},{\"title\":\"Test Data Export Feature\",\"detail\":\"Initiate data export for Round 35 and verify the downloaded file contains the expected dataset (e.g., CSV with 1000 records)\",\"acceptance\":\"Export process completes within 30 seconds and downloaded file contains 1000 records\"},{\"title\":\"Perform Basic CRUD Operations\",\"detail\":\"Create, read, update, and delete a test record in the Round 35 system (e.g., create a new user with name 'SmokeTestUser')\",\"acceptance\":\"CRUD operations complete without errors and the record appears/disappears in the system as expected\"}]}"
+}

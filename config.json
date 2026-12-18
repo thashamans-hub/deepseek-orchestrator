@@ -1,0 +1,40 @@
+{
+  "host": "0.0.0.0",
+  "port": 8787,
+  "dataDir": "E:\\apps\\deepseek-claude\\data\\jobs",
+  "planner": {
+    "model": "deepseek-r1:8b",
+    "temperature": 0.2
+  },
+  "architect": {
+    "model": "qwen3.5:9b"
+  },
+  "debugger": {
+    "model": "qwen3.5-snabb:latest"
+  },
+  "tester": {
+    "model": "qwen3.5-snabb:latest"
+  },
+  "worker": {
+    "provider": "claude",
+    "model": "qwen2.5-coder:7b",
+    "claudeModel": "claude-sonnet-4-5",
+    "temperature": 0.3,
+    "maxTokens": 4096
+  },
+  "maxFixRounds": 3,
+  "maxConcurrent": 1,
+  "jobTimeoutMs": 720000,
+  "modelsAvailable": {
+    "planner": [
+      "deepseek-r1:8b",
+      "qwen3.5:7b",
+      "llama2:13b"
+    ],
+    "worker": [
+      "qwen2.5-coder:7b",
+      "codellama:34b",
+      "mistral:7b"
+    ]
+  }
+}

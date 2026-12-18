@@ -1,0 +1,38 @@
+{
+  "plan": {
+    "title": "Smoke Round 12 Implementation Plan",
+    "assumptions": [
+      "Smoke Round 12 is a game round with smoke mechanics.",
+      "Implementation will use Python and Pygame.",
+      "The round includes player navigation and interaction with smoke."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Add Player Interaction",
+        "detail": "Develop code for player movement and actions within the smoke, including reduced visibility or puzzle elements.",
+        "acceptance": "Players can move and interact with the environment as defined, and effects are properly implemented."
+      },
+      {
+        "n": 2,
+        "title": "Design the Round",
+        "detail": "Create a design document outlining the objectives, rules, and mechanics for Smoke Round 12.",
+        "acceptance": "The document is complete and specifies all elements clearly."
+      },
+      {
+        "n": 3,
+        "title": "Finalize and Test",
+        "detail": "Integrate all components, test the round thoroughly, and ensure it is complete and bug-free.",
+        "acceptance": "The complete Smoke Round 12 runs successfully, meets all criteria, and is ready for use."
+      },
+      {
+        "n": 4,
+        "title": "Implement Smoke Environment",
+        "detail": "Write Python code using Pygame to create a 2D smoke environment with particle effects.",
+        "acceptance": "The code renders a smoke effect that can be manipulated and interacts with the game world."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Smoke Round 12 Implementation Plan\",\n  \"assumptions\": [\n    \"Smoke Round 12 is a game round with smoke mechanics.\",\n    \"Implementation will use Python and Pygame.\",\n    \"The round includes player navigation and interaction with smoke.\"\n  ],\n  \"steps\": [\n    {\n      \"title\": \"Design the Round\",\n      \"detail\": \"Create a design document outlining the objectives, rules, and mechanics for Smoke Round 12.\",\n      \"acceptance\": \"The document is complete and specifies all elements clearly.\"\n    },\n    {\n      \"title\": \"Implement Smoke Environment\",\n      \"detail\": \"Write Python code using Pygame to create a 2D smoke environment with particle effects.\",\n      \"acceptance\": \"The code renders a smoke effect that can be manipulated and interacts with the game world.\"\n    },\n    {\n      \"title\": \"Add Player Interaction\",\n      \"detail\": \"Develop code for player movement and actions within the smoke, including reduced visibility or puzzle elements.\",\n      \"acceptance\": \"Players can move and interact with the environment as defined, and effects are properly implemented.\"\n    },\n    {\n      \"title\": \"Finalize and Test\",\n      \"detail\": \"Integrate all components, test the round thoroughly, and ensure it is complete and bug-free.\",\n      \"acceptance\": \"The complete Smoke Round 12 runs successfully, meets all criteria, and is ready for use.\"\n    }\n  ]\n}"
+}

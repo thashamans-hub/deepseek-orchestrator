@@ -1,0 +1,38 @@
+{
+  "plan": {
+    "title": "Smoke Test Round 22",
+    "assumptions": [
+      "Test environment is properly configured",
+      "Smoke test criteria are predefined",
+      "Test scripts exist for each test case"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Analyze Test Results",
+        "detail": "Review logs to identify failures, regressions, or performance issues; compare against baseline metrics.",
+        "acceptance": "A summary report is generated highlighting any critical failures requiring immediate attention."
+      },
+      {
+        "n": 2,
+        "title": "Define Smoke Test Criteria",
+        "detail": "Identify critical features to test in Round 22 based on project requirements and previous test results.",
+        "acceptance": "List of test cases is documented and approved by the team."
+      },
+      {
+        "n": 3,
+        "title": "Execute Smoke Tests",
+        "detail": "Run all test scripts in the designated environment, capturing results and logs.",
+        "acceptance": "Test execution completes within 2 hours and all critical features function as expected."
+      },
+      {
+        "n": 4,
+        "title": "Prepare Test Scripts",
+        "detail": "Write or update scripts to automate each smoke test case, ensuring they handle edge cases and dependencies.",
+        "acceptance": "All scripts pass initial validation and are ready for execution."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Smoke Test Round 22\",\"assumptions\":[\"Test environment is properly configured\",\"Smoke test criteria are predefined\",\"Test scripts exist for each test case\"],\"steps\":[{\"title\":\"Define Smoke Test Criteria\",\"detail\":\"Identify critical features to test in Round 22 based on project requirements and previous test results.\",\"acceptance\":\"List of test cases is documented and approved by the team.\"},{\"title\":\"Prepare Test Scripts\",\"detail\":\"Write or update scripts to automate each smoke test case, ensuring they handle edge cases and dependencies.\",\"acceptance\":\"All scripts pass initial validation and are ready for execution.\"},{\"title\":\"Execute Smoke Tests\",\"detail\":\"Run all test scripts in the designated environment, capturing results and logs.\",\"acceptance\":\"Test execution completes within 2 hours and all critical features function as expected.\"},{\"title\":\"Analyze Test Results\",\"detail\":\"Review logs to identify failures, regressions, or performance issues; compare against baseline metrics.\",\"acceptance\":\"A summary report is generated highlighting any critical failures requiring immediate attention.\"}]}"
+}

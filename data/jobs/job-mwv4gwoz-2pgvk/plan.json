@@ -1,0 +1,40 @@
+{
+  "plan": {
+    "title": "Smoke Round 30",
+    "assumptions": [
+      "User wants a 30-minute smoke round for practice without lethal consequences.",
+      "Round will be non-lethal with adjusted damage mechanics.",
+      "Players can practice movement, positioning, and map familiarity.",
+      "No specific game engine or platform is assumed.",
+      "Round duration is set to 30 minutes."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Adjust Game Mechanics",
+        "detail": "Modify damage values to prevent player elimination, set health regeneration, and disable critical weapons like explosives or heavy armor.",
+        "acceptance": "All damage values are set to non-lethal thresholds, health regenerates periodically, and no player is eliminated within the round."
+      },
+      {
+        "n": 2,
+        "title": "Configure Round End Conditions",
+        "detail": "End the round after 30 minutes or upon player elimination (if enabled).",
+        "acceptance": "Round ends exactly at 30 minutes or when a player is eliminated, whichever comes first."
+      },
+      {
+        "n": 3,
+        "title": "Define Smoke Round Parameters",
+        "detail": "Create a round configuration with non-lethal damage settings, disabled firearms, and extended round time to 30 minutes.",
+        "acceptance": "Round settings confirm non-lethal mode, no firearms, and 30-minute duration."
+      },
+      {
+        "n": 4,
+        "title": "Set Round Start Conditions",
+        "detail": "Initialize the round with all players alive, no objectives, and standard starting equipment (non-lethal variants).",
+        "acceptance": "Round begins with all players at full health, no active objectives, and non-lethal starting gear."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Smoke Round 30\",\"assumptions\":[\"User wants a 30-minute smoke round for practice without lethal consequences.\",\"Round will be non-lethal with adjusted damage mechanics.\",\"Players can practice movement, positioning, and map familiarity.\",\"No specific game engine or platform is assumed.\",\"Round duration is set to 30 minutes.\"],\"steps\":[{\"title\":\"Define Smoke Round Parameters\",\"detail\":\"Create a round configuration with non-lethal damage settings, disabled firearms, and extended round time to 30 minutes.\",\"acceptance\":\"Round settings confirm non-lethal mode, no firearms, and 30-minute duration.\"},{\"title\":\"Adjust Game Mechanics\",\"detail\":\"Modify damage values to prevent player elimination, set health regeneration, and disable critical weapons like explosives or heavy armor.\",\"acceptance\":\"All damage values are set to non-lethal thresholds, health regenerates periodically, and no player is eliminated within the round.\"},{\"title\":\"Set Round Start Conditions\",\"detail\":\"Initialize the round with all players alive, no objectives, and standard starting equipment (non-lethal variants).\",\"acceptance\":\"Round begins with all players at full health, no active objectives, and non-lethal starting gear.\"},{\"title\":\"Configure Round End Conditions\",\"detail\":\"End the round after 30 minutes or upon player elimination (if enabled).\",\"acceptance\":\"Round ends exactly at 30 minutes or when a player is eliminated, whichever comes first.\"}]}"
+}

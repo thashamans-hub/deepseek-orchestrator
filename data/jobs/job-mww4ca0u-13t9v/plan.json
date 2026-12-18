@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "title": "Smoke Round 42 Plan",
+    "assumptions": [
+      "Smoke Round 42 refers to a specific simulation round with predefined rules.",
+      "We are to generate a report for this round using a simple model."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Define Simulation Parameters",
+        "detail": "Create a data structure in code to store the initial state, rules, and variables for Round 42.",
+        "acceptance": "The parameters are defined and saved in a file, verifiable by checking the file content."
+      },
+      {
+        "n": 2,
+        "title": "Generate Round 42 Report",
+        "detail": "Compile the simulation outputs into a formatted report including key statistics, analysis, and narrative summary.",
+        "acceptance": "The report is generated as a complete document, reviewable by examining the output file for all required data."
+      },
+      {
+        "n": 3,
+        "title": "Run Simulation for Round 42",
+        "detail": "Implement and execute the simulation logic based on the defined parameters, capturing all outputs and results.",
+        "acceptance": "The simulation runs to completion without errors, and outputs are stored in a designated directory."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Smoke Round 42 Plan\",\"assumptions\":[\"Smoke Round 42 refers to a specific simulation round with predefined rules.\",\"We are to generate a report for this round using a simple model.\"],\"steps\":[{\"title\":\"Define Simulation Parameters\",\"detail\":\"Create a data structure in code to store the initial state, rules, and variables for Round 42.\",\"acceptance\":\"The parameters are defined and saved in a file, verifiable by checking the file content.\"},{\"title\":\"Run Simulation for Round 42\",\"detail\":\"Implement and execute the simulation logic based on the defined parameters, capturing all outputs and results.\",\"acceptance\":\"The simulation runs to completion without errors, and outputs are stored in a designated directory.\"},{\"title\":\"Generate Round 42 Report\",\"detail\":\"Compile the simulation outputs into a formatted report including key statistics, analysis, and narrative summary.\",\"acceptance\":\"The report is generated as a complete document, reviewable by examining the output file for all required data.\"}]}"
+}

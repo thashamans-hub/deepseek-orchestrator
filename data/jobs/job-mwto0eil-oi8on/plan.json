@@ -1,0 +1,25 @@
+{
+  "plan": {
+    "title": "Node.js Greet Utility",
+    "assumptions": [
+      "Node.js environment is set up",
+      "File named 'greet.js' is acceptable"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Create greet.js file",
+        "detail": "Create a new file named 'greet.js' with the following content:\n\n```javascript\nmodule.exports = {\n  greet: function(name) {\n    return `Hello, ${name}!`;\n  }\n};\n```",
+        "acceptance": "File 'greet.js' exists with the specified function"
+      },
+      {
+        "n": 2,
+        "title": "Verify function",
+        "detail": "Ensure the function can be imported and used as expected. Test with:\n\n```javascript\nconst greetModule = require('./greet');\nconsole.log(greetModule.greet('World')); // Should output 'Hello, World!'",
+        "acceptance": "Function works correctly and exports properly"
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Node.js Greet Utility\",\"assumptions\":[\"Node.js environment is set up\",\"File named 'greet.js' is acceptable\"],\"steps\":[{\"title\":\"Create greet.js file\",\"detail\":\"Create a new file named 'greet.js' with the following content:\\n\\n```javascript\\nmodule.exports = {\\n  greet: function(name) {\\n    return `Hello, ${name}!`;\\n  }\\n};\\n```\",\"acceptance\":\"File 'greet.js' exists with the specified function\"},{\"title\":\"Verify function\",\"detail\":\"Ensure the function can be imported and used as expected. Test with:\\n\\n```javascript\\nconst greetModule = require('./greet');\\nconsole.log(greetModule.greet('World')); // Should output 'Hello, World!'\",\"acceptance\":\"Function works correctly and exports properly\"}]}"
+}

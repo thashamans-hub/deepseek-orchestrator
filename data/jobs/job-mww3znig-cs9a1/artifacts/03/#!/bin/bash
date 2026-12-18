@@ -1,0 +1,10 @@
+
+# Run smoke test script
+./run_smoke_test.sh > smoke_test_results.txt
+
+# Check if the test execution was successful
+if [ $? -eq 0 ]; then
+  echo "Smoke test executed successfully. Results saved to smoke_test_results.txt"
+else
+  echo "Smoke test execution failed."
+fi

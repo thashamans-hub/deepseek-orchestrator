@@ -1,0 +1,57 @@
+{
+  "id": "job-mwwx63p4-e5rd0",
+  "goal": "Bygg en stegvis guide (markdown) för hur man vattnar grödor, med punktvisa anvisningar och ett sammanfattande avslut. Använd 3–5 steg.",
+  "status": "cancelled",
+  "provider": {
+    "kind": "local",
+    "label": "local",
+    "model": "qwen2.5-coder:7b"
+  },
+  "degraded": false,
+  "dir": "E:\\apps\\deepseek-claude\\data\\jobs\\job-mwwx63p4-e5rd0",
+  "createdAt": "2026-11-26T02:14:34.553Z",
+  "startedAt": "2026-11-26T02:14:34.553Z",
+  "finishedAt": "2026-12-04T19:34:33.539Z",
+  "plan": {
+    "title": "Stegvis Guide för Vattningsrutin för Grödor",
+    "assumptions": [
+      "Grödnarna är etablerade och växer",
+      "Vattenkällan är tillgänglig",
+      "Säkerhetsutrustning används vid behov"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Avslutande kontroller och sammanfattning",
+        "detail": "Produce a markdown section with a concluding summary of the guide, including tips for monitoring plant health (e.g., checking for wilting or overwatering symptoms) and a final check to ensure the watering routine is effective. This section should wrap up the guide with general advice.",
+        "acceptance": "The markdown file for this section exists, provides a concise conclusion and additional advice on monitoring, is formatted with a summary header, and can be verified by ensuring it includes at least two monitoring tips and confirms the guide's completeness."
+      },
+      {
+        "n": 2,
+        "title": "Förberedelse och bedömning av behov",
+        "detail": "Produce a markdown section detailing the process of assessing plant water needs, including steps for checking soil moisture using a moisture meter, identifying plant species and their water requirements, and considering environmental factors like temperature and humidity. The section should start with a header and use bullet points for clarity.",
+        "acceptance": "The markdown file for this section exists, contains accurate and complete information on assessing needs, is properly formatted with a header and bullet points, and can be verified by checking that it includes specific examples such as testing soil moisture depth and adjusting for plant type."
+      },
+      {
+        "n": 3,
+        "title": "Produce Complete Markdown Guide",
+        "detail": "Combine all four markdown sections into a single, cohesive markdown file with a proper title, introduction, step-by-step instructions, and conclusion. Ensure the file has a logical flow, no missing sections, and is saved as a .md file with the title 'Stegvis Guide för Vattningsrutin för Grödor'.",
+        "acceptance": "The complete markdown guide file exists, contains all sections in order, is well-organized with consistent formatting, and can be verified by checking that it has a word count of at least 500 words and no errors in content or structure."
+      },
+      {
+        "n": 4,
+        "title": "Utförande av vattningsprocessen",
+        "detail": "Produce a markdown section with step-by-step instructions on executing the watering process, including how to use tools like hoses or watering cans, measure water amounts (e.g., based on plant size), and ensure even coverage. Cover safety precautions such as avoiding overwatering and using gloves.",
+        "acceptance": "The markdown file for this section exists, contains clear and actionable steps for watering, mentions necessary tools and safety measures, and can be verified by checking that each step is numbered and includes specific actions like calculating water volume based on plant dimensions."
+      },
+      {
+        "n": 5,
+        "title": "Val av vattningsteknik och tidpunkt",
+        "detail": "Produce a markdown section explaining the selection of watering techniques (e.g., overhead sprinkling, drip irrigation) and the best times to water plants (e.g., early morning to reduce evaporation). Include descriptions, pros and cons of each technique, and how to choose based on plant type and season.",
+        "acceptance": "The markdown file for this section exists, accurately describes various watering techniques and timing strategies with examples, is well-structured with subheadings, and can be verified by ensuring it lists at least three techniques and their optimal use cases."
+      }
+    ]
+  },
+  "steps": [],
+  "error": "Cancelled by user"
+}

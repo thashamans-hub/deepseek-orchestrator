@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Pot Farm – grow & harvest</title>
+<style>
+:root { --bg:#0b0d10; --panel:#14181d; --line:#242a32; --text:#e6edf3; --accent:#58a6ff; --ok:#3fb950; --bad:#f85149; --card:#1a1e23; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 18px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+.stats { color: var(--accent); margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+.pot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.pot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; height: 52px;
+       display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text);
+       cursor: pointer; user-select: none; font-variant-numeric: tabular-nums; }
+.pot.tomt { color: #4b5563; border-style: dashed; }
+.pot.planterad { background: #1a3a2b; }
+.pot.växande { background: #2b3a1a; }
+.pot.klar { background: #3f3512; color: var(--ok); border-color: var(--ok); }
+.pot.harvastad { background: #173a3e; color: var(--text); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { background: var(--accent); color: #06121f; border: 0; border-radius: 8px;
+         padding: 9px 14px; font-weight: 700; cursor: pointer; font: inherit; }
+button.ghost { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
+footer { margin-top: 16px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>🌱 Pot Farm – Grow &amp; harvest</h1>
+<div class="stats" id="stats">Bud: 0 · Coins: 0 · Styrka: 1</div>
+<div class="pot-grid" id="grid"></div>
+<div class="actions">
+  <button id="plant">Plantera varje tomtpot</button>
+  <button id="water">Vattna nuvarande potar</button>
+  <button id="harvest">Skörda varje klara pot</button>
+  <button id="upgrade" class="ghost">Upgrade: Snabbare växttakt</button>
+</div>
+<footer>Strängar kommer för varje skörd: OG Kush, Super Silver Haze, Pineapple Express, Durban Poison, Northern Lights.<br>Klick på en växig pot vattnar den – en klara pot kan skördas med foten.</footer>
+<script>
+const STAGES = ['tom', 'planterad', 'växande', 'klar'];
+const STRAINS = ['OG Kush', 'Super Silver Haze', 'Pineapple Express', 'Durban Poison', 'Northern Lights', 'Hashplant'];
+const N = 12;
+let pots = Array.from({ length: N }, () => ({ state: 'tom', plantedAt: 0, strain: '' }));
+let speed = 1;
+let bud = 0, coins = 0;
+
+const grid = document.getElementById('grid');
+for (let i = 0; i < N; i++) {
+  const d = document.createElement('div');
+  d.className = 'pot';
+  d.dataset.i = i;
+  grid.appendChild(d);
+}
+
+function tick() {
+  for (const p of pots) {
+    if (p.state === 'planterad' && Date.now() - p.plantedAt >= 2500 * speed) p.state = 'växande';
+    else if (p.state === 'växande' && Date.now() - p.plantedAt >= 7000 * speed) p.state = 'klar';
+  }
+  render();
+}
+
+function render() {
+  for (let i = 0; i < N; i++) {
+    const p = pots[i];
+    grid.children[i].textContent = p.state === 'klar' ? p.strain : STAGES[STAGES.indexOf(p.state)] || 'tom';
+    grid.children[i].className = 'pot ' + p.state;
+  }
+  document.getElementById('stats').textContent = `Bud: ${bud} · Coins: ${coins} · Styrka: ${Math.round(speed * 100)}%`;
+}
+
+document.getElementById('plant').addEventListener('click', () => {
+  for (const p of pots) if (p.state === 'tom') { p.state = 'planterad'; p.plantedAt = Date.now(); p.strain = ''; }
+  render();
+});
+
+document.getElementById('water').addEventListener('click', () => {
+  for (const p of pots) if (p.state === 'växande') p.plantedAt = Date.now();
+  render();
+});
+
+document.getElementById('harvest').addEventListener('click', () => {
+  for (const p of pots) if (p.state === 'klar') {
+    p.state = 'tom'; bud++; coins += 3;
+  }
+  render();
+});
+
+grid.addEventListener('click', (e) => {
+  const i = Number(e.target.dataset.i);
+  if (!Number.isInteger(i)) return;
+  const p = pots[i];
+  if (p.state === 'klar') {            // skörda med foten
+    p.state = 'tom'; bud++; coins += 3;
+  } else if (p.state === 'växande') { // vattna
+    p.plantedAt = Date.now();
+  }
+});
+
+document.getElementById('upgrade').addEventListener('click', () => {
+  if (coins >= 10) { coins -= 10; if (speed < 2) speed *= 1.5; }
+  render();
+});
+
+function loop() { tick(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>

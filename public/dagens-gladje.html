@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagens Glädje 🌸</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: ui-sans-serif, system-ui, sans-serif;
+       color: #24352b; background: linear-gradient(135deg, #ffd9e8 0%, #d9f5e4 45%, #dceeff 100%);
+       display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.65), transparent 45%),
+              radial-gradient(circle at 80% 80%, rgba(255,255,255,.45), transparent 40%); }
+.card { position: relative; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9);
+        border-radius: 26px; padding: 38px 42px; box-shadow: 0 18px 50px rgba(70,110,90,.18);
+        backdrop-filter: blur(10px); max-width: 560px; width: min(92vw, 560px); }
+h1 { margin: 0 0 6px; font-size: 26px; }
+.sub { color: #5d7d69; font-size: 14px; margin-bottom: 22px; }
+.flower { width: 130px; height: 130px; margin: 0 auto 12px; display: block;
+          transition: transform .5s cubic-bezier(.2,1.6,.4,1); transform: scale(var(--grow, 1)); filter: drop-shadow(0 8px 12px rgba(120,160,130,.3)); }
+.affirmation { min-height: 58px; font-size: 21px; font-weight: 700; line-height: 1.4; margin: 10px 0 20px; color: #2f6b4f; }
+button { border: 0; border-radius: 999px; padding: 14px 28px; font: inherit; font-weight: 800; cursor: pointer;
+         color: white; background: linear-gradient(135deg, #4ade80, #22c55e); box-shadow: 0 8px 22px rgba(34,197,94,.4); }
+button:active { transform: scale(.96); }
+.counter { margin-top: 18px; font-size: 13px; color: #5d7d69; }
+.spark { position: absolute; font-size: 22px; pointer-events: none; animation: floatUp 1.1s ease-out forwards; }
+@keyframes floatUp { to { transform: translateY(-90px) rotate(25deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌸 Dagens Glädje</h1>
+  <div class="sub">En liten klick ger ett leende. Varje klick får blomman att växa.</div>
+  <svg class="flower" id="flower" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#ff9ecd"><circle cx="50" cy="26" r="17"/><circle cx="72" cy="43" r="17"/><circle cx="64" cy="69" r="17"/><circle cx="36" cy="69" r="17"/><circle cx="28" cy="43" r="17"/></g>
+    <circle cx="50" cy="49" r="14" fill="#ffd166"/>
+    <path d="M50 62 Q48 86 50 96" stroke="#3f9b62" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M49 82 Q28 74 26 88 Q42 92 49 82" fill="#66c887"/>
+  </svg>
+  <div class="affirmation" id="affirmation">Tryck på knappen för din dagliga dos glädje ✨</div>
+  <button id="joy">Ge mig glädje ✨</button>
+  <div class="counter" id="counter">0 glädje-stunder idag</div>
+</div>
+<script>
+const affs = [
+  'Du är precis tillräcklig – och lite till. 💚',
+  'Idag kommer något oväntat och fint hända dig. 🌿',
+  'Din lugnande röst gör världen mjukare. 🌸',
+  'Någon tänker på dig just nu. 🦎',
+  'Små steg är också stora steg. ✨',
+  'Du får vila – du har förtjänat det. ☕',
+  'Din nyfikenhet är din superskraft. 🧠',
+  'Det finns alltid en ny början. 🌱',
+];
+let count = Number(localStorage.getItem('dagensGladjeCount') || 0);
+const $ = s => document.querySelector(s);
+$('#counter').textContent = count + ' glädje-stunder idag';
+$('#flower').style.setProperty('--grow', String(Math.min(2.1, 1 + count * 0.06)));
+$('#joy').addEventListener('click', () => {
+  const msg = affs[Math.floor(Math.random() * affs.length)];
+  $('#affirmation').textContent = msg;
+  count++;
+  localStorage.setItem('dagensGladjeCount', String(count));
+  $('#counter').textContent = count + ' glädje-stunder idag';
+  $('#flower').style.setProperty('--grow', String(Math.min(2.1, 1 + count * 0.06)));
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark'; s.textContent = ['✨','💚','🌸','⭐'][i % 4];
+    s.style.left = (30 + Math.random() * 40) + '%';
+    s.style.top = (38 + Math.random() * 18) + '%';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  }
+});
+</script>
+</body>
+</html>

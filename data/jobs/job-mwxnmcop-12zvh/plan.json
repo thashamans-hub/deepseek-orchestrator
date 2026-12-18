@@ -1,0 +1,39 @@
+{
+  "plan": {
+    "title": "Dagens glädje Web App Foundation",
+    "assumptions": [
+      "Single file delivery preferred",
+      "No external libraries for reliability",
+      "Mobile responsive design",
+      "Local storage not required for MVP"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Create HTML Structure",
+        "detail": "Produce an HTML file with a basic structure including a button with id 'affirmationButton', a div with id 'affirmationDisplay' to show the affirmation, and a div with id 'flowerContainer' to contain the flower animation. The button should be styled to be large and prominent using inline styles or classes.",
+        "acceptance": "HTML file exists and contains the specified elements: a button with id 'affirmationButton', a div with id 'affirmationDisplay', and a div with id 'flowerContainer'. The button is clickable and properly positioned."
+      },
+      {
+        "n": 2,
+        "title": "Deliver Complete App",
+        "detail": "Combine the HTML, CSS, and JS code into a single index.html file by placing CSS in <style> tags and JS in <script> tags. Also, generate a README.md file with instructions to open the index.html file in a browser using a simple method like double-clicking or navigating to it. Output both files for the deliverable.",
+        "acceptance": "A standalone index.html file is created with all code integrated and functions correctly in a browser: button click changes affirmation, flower grows, and gradient background is visible. README.md file exists with clear, step-by-step instructions. Verify by opening index.html in a browser that all features work as expected."
+      },
+      {
+        "n": 3,
+        "title": "Develop CSS Styling",
+        "detail": "Create CSS code for a soft gradient background using a linear-gradient from light blue (#e3f2fd) to soft green (#bbdefb), style the button with rounded corners, a shadow, and a nice font, and define a CSS animation for the flower in the 'flowerContainer' div to grow (e.g., scale up) with each click. Include media queries to adjust the design for mobile screens, such as smaller font sizes and button sizes.",
+        "acceptance": "CSS code is embedded or separate, applies a soft gradient background, styles the button attractively, defines a flower growth animation, and includes media queries that ensure the app is responsive on mobile devices. Verify by inspecting the DOM that styles are applied correctly."
+      },
+      {
+        "n": 4,
+        "title": "Implement JavaScript Logic",
+        "detail": "Write JavaScript code that defines an array of positive affirmations, e.g., ['You are capable!', 'Today will be great!', 'Keep smiling!'], with a function to handle button click: use an event listener on 'affirmationButton' to randomly select an affirmation from the array and update the 'affirmationDisplay' div with it. Also, implement a function to increase the size or add layers to the 'flowerContainer' div to simulate growth, using DOM manipulation. Ensure no external dependencies and the code runs in the browser.",
+        "acceptance": "JavaScript code works without errors: affirmation changes randomly on button click, flower grows visibly (e.g., size increases) with each click, and affirmations are drawn from the predefined array. Test by clicking the button multiple times and observing changes."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Dagens glädje Web App Foundation\",\n  \"assumptions\": [\n    \"Single file delivery preferred\",\n    \"No external libraries for reliability\",\n    \"Mobile responsive design\",\n    \"Local storage not required for MVP\"\n  ],\n  \"steps\": [\n    {\n      \"title\": \"Create HTML Structure\",\n      \"detail\": \"Produce an HTML file with a basic structure including a button with id 'affirmationButton', a div with id 'affirmationDisplay' to show the affirmation, and a div with id 'flowerContainer' to contain the flower animation. The button should be styled to be large and prominent using inline styles or classes.\",\n      \"acceptance\": \"HTML file exists and contains the specified elements: a button with id 'affirmationButton', a div with id 'affirmationDisplay', and a div with id 'flowerContainer'. The button is clickable and properly positioned.\"\n    },\n    {\n      \"title\": \"Develop CSS Styling\",\n      \"detail\": \"Create CSS code for a soft gradient background using a linear-gradient from light blue (#e3f2fd) to soft green (#bbdefb), style the button with rounded corners, a shadow, and a nice font, and define a CSS animation for the flower in the 'flowerContainer' div to grow (e.g., scale up) with each click. Include media queries to adjust the design for mobile screens, such as smaller font sizes and button sizes.\",\n      \"acceptance\": \"CSS code is embedded or separate, applies a soft gradient background, styles the button attractively, defines a flower growth animation, and includes media queries that ensure the app is responsive on mobile devices. Verify by inspecting the DOM that styles are applied correctly.\"\n    },\n    {\n      \"title\": \"Implement JavaScript Logic\",\n      \"detail\": \"Write JavaScript code that defines an array of positive affirmations, e.g., ['You are capable!', 'Today will be great!', 'Keep smiling!'], with a function to handle button click: use an event listener on 'affirmationButton' to randomly select an affirmation from the array and update the 'affirmationDisplay' div with it. Also, implement a function to increase the size or add layers to the 'flowerContainer' div to simulate growth, using DOM manipulation. Ensure no external dependencies and the code runs in the browser.\",\n      \"acceptance\": \"JavaScript code works without errors: affirmation changes randomly on button click, flower grows visibly (e.g., size increases) with each click, and affirmations are drawn from the predefined array. Test by clicking the button multiple times and observing changes.\"\n    },\n    {\n      \"title\": \"Deliver Complete App\",\n      \"detail\": \"Combine the HTML, CSS, and JS code into a single index.html file by placing CSS in <style> tags and JS in <script> tags. Also, generate a README.md file with instructions to open the index.html file in a browser using a simple method like double-clicking or navigating to it. Output both files for the deliverable.\",\n      \"acceptance\": \"A standalone index.html file is created with all code integrated and functions correctly in a browser: button click changes affirmation, flower grows, and gradient background is visible. README.md file exists with clear, step-by-step instructions. Verify by opening index.html in a browser that all features work as expected.\"\n    }\n  ]\n}"
+}

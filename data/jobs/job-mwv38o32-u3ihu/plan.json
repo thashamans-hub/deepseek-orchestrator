@@ -1,0 +1,37 @@
+{
+  "plan": {
+    "title": "Smoke Round 20 Plan",
+    "assumptions": [
+      "Assume 'Smoke Round' refers to a specific action or command in a game or simulation context.",
+      "Assume Round 20 is the 20th iteration or level to be executed."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Analyze Simulation Results",
+        "detail": "Evaluate the impact of the smoke effect on the round outcome, such as player success rates or specific metrics, and generate a summary report.",
+        "acceptance": "A comprehensive report is produced detailing the analysis, including any successes or failures."
+      },
+      {
+        "n": 2,
+        "title": "Implement Smoke Effect",
+        "detail": "Create a code module that models the smoke weapon, including its properties like duration, visibility reduction, and any gameplay mechanics it affects.",
+        "acceptance": "Smoke effect code is written and tested to ensure it functions as intended."
+      },
+      {
+        "n": 3,
+        "title": "Initialize Game Parameters",
+        "detail": "Define the initial game state for Round 20, including player stats, enemy configurations, and map settings, and store them in a data structure.",
+        "acceptance": "Game parameters are correctly defined and can be loaded for simulation."
+      },
+      {
+        "n": 4,
+        "title": "Simulate Round 20 Execution",
+        "detail": "Run the simulation of Round 20, incorporating the smoke effect during the specified phases, and capture all output or results.",
+        "acceptance": "The simulation completes successfully with the smoke effect applied, and results are recorded."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Smoke Round 20 Plan\",\n  \"assumptions\": [\n    \"Assume 'Smoke Round' refers to a specific action or command in a game or simulation context.\",\n    \"Assume Round 20 is the 20th iteration or level to be executed.\"\n  ],\n  \"steps\": [\n    {\n      \"title\": \"Initialize Game Parameters\",\n      \"detail\": \"Define the initial game state for Round 20, including player stats, enemy configurations, and map settings, and store them in a data structure.\",\n      \"acceptance\": \"Game parameters are correctly defined and can be loaded for simulation.\"\n    },\n    {\n      \"title\": \"Implement Smoke Effect\",\n      \"detail\": \"Create a code module that models the smoke weapon, including its properties like duration, visibility reduction, and any gameplay mechanics it affects.\",\n      \"acceptance\": \"Smoke effect code is written and tested to ensure it functions as intended.\"\n    },\n    {\n      \"title\": \"Simulate Round 20 Execution\",\n      \"detail\": \"Run the simulation of Round 20, incorporating the smoke effect during the specified phases, and capture all output or results.\",\n      \"acceptance\": \"The simulation completes successfully with the smoke effect applied, and results are recorded.\"\n    },\n    {\n      \"title\": \"Analyze Simulation Results\",\n      \"detail\": \"Evaluate the impact of the smoke effect on the round outcome, such as player success rates or specific metrics, and generate a summary report.\",\n      \"acceptance\": \"A comprehensive report is produced detailing the analysis, including any successes or failures.\"\n    }\n  ]\n}"
+}

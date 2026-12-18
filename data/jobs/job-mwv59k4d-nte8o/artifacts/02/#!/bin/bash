@@ -1,0 +1,12 @@
+
+# Create a new user with name 'SmokeTestUser'
+curl -X POST https://staging.example.com/round35/users -H "Content-Type: application/json" -d '{"name": "SmokeTestUser"}' > /dev/null
+
+# Read the newly created user
+curl -X GET https://staging.example.com/round35/users/SmokeTestUser > /dev/null
+
+# Update the user's name
+curl -X PUT https://staging.example.com/round35/users/SmokeTestUser -H "Content-Type: application/json" -d '{"name": "UpdatedSmokeTestUser"}' > /dev/null
+
+# Delete the user
+curl -X DELETE https://staging.example.com/round35/users/UpdatedSmokeTestUser > /dev/null

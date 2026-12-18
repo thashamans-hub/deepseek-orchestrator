@@ -1,0 +1,44 @@
+{
+  "plan": {
+    "title": "Plan for Winning Smoke Round 32",
+    "assumptions": [
+      "User is playing a competitive FPS game where smoke rounds are rounds without smoke grenades.",
+      "User has basic knowledge of the game mechanics and strategies.",
+      "User aims to win the round with minimal team coordination."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Explosive Utility Use",
+        "detail": "Utilize other utility items like flashbangs or grenades (excluding smoke) to disorient enemies before engaging.",
+        "acceptance": "Player has used non-smoke grenades effectively to gain an advantage in at least one engagement."
+      },
+      {
+        "n": 2,
+        "title": "Map Control",
+        "detail": "Position yourself on the high ground or control key areas of the map. Use the map's layout to your advantage by staying low and using natural cover.",
+        "acceptance": "Player has secured control of at least two key areas on the map."
+      },
+      {
+        "n": 3,
+        "title": "Resource Management",
+        "detail": "Conserve ammo by using the minimum necessary for each kill. Reload only when safe and low on ammunition.",
+        "acceptance": "Player has used less than 50% of their starting ammo by the end of the round."
+      },
+      {
+        "n": 4,
+        "title": "Target Prioritization",
+        "detail": "Identify and eliminate high-threat targets first, such as snipers or players with armor. Use crosshair and aim assist tools to ensure accuracy.",
+        "acceptance": "Player has eliminated all priority targets within the first two minutes of the round."
+      },
+      {
+        "n": 5,
+        "title": "Teamwork and Positioning",
+        "detail": "Coordinate with teammates to flank enemies and provide crossfires. Communicate positions and movements via in-game voice chat or pings.",
+        "acceptance": "Team has successfully executed at least two coordinated pushes on enemy positions."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Plan for Winning Smoke Round 32\",\"assumptions\":[\"User is playing a competitive FPS game where smoke rounds are rounds without smoke grenades.\",\"User has basic knowledge of the game mechanics and strategies.\",\"User aims to win the round with minimal team coordination.\"],\"steps\":[{\"title\":\"Map Control\",\"detail\":\"Position yourself on the high ground or control key areas of the map. Use the map's layout to your advantage by staying low and using natural cover.\",\"acceptance\":\"Player has secured control of at least two key areas on the map.\"},{\"title\":\"Target Prioritization\",\"detail\":\"Identify and eliminate high-threat targets first, such as snipers or players with armor. Use crosshair and aim assist tools to ensure accuracy.\",\"acceptance\":\"Player has eliminated all priority targets within the first two minutes of the round.\"},{\"title\":\"Teamwork and Positioning\",\"detail\":\"Coordinate with teammates to flank enemies and provide crossfires. Communicate positions and movements via in-game voice chat or pings.\",\"acceptance\":\"Team has successfully executed at least two coordinated pushes on enemy positions.\"},{\"title\":\"Resource Management\",\"detail\":\"Conserve ammo by using the minimum necessary for each kill. Reload only when safe and low on ammunition.\",\"acceptance\":\"Player has used less than 50% of their starting ammo by the end of the round.\"},{\"title\":\"Explosive Utility Use\",\"detail\":\"Utilize other utility items like flashbangs or grenades (excluding smoke) to disorient enemies before engaging.\",\"acceptance\":\"Player has used non-smoke grenades effectively to gain an advantage in at least one engagement.\"}]}"
+}

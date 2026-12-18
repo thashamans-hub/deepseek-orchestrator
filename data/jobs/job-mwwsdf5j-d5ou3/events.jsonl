@@ -1,0 +1,2 @@
+{"t":"2026-11-26T00:00:17.911Z","type":"status","phase":"preflight","message":"Checking local models"}
+{"t":"2026-11-26T00:00:17.955Z","type":"status","phase":"planning","message":"Planner deepseek-r1:8b is writing the plan"}

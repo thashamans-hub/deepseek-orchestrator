@@ -1,0 +1,13 @@
+{
+  "name": "mr-mega-mind-ai",
+  "version": "2.6.1",
+  "private": true,
+  "type": "module",
+  "description": "Mr Mega Mind AI – arkitekt, planner, worker och debugger bygger hela projekt åt dig. Lokalt och gratis som standard, Claude-redo. Jobbkö, plan-godkännande, avbryt/retry, historik, artefakter, tester.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "cli": "node run.mjs",
+    "test": "node --test"
+  }
+}

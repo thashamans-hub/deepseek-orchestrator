@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mr Mega Mind AI – Tänk. Planera. Bygg. Leverera.</title>
+<style>
+:root {
+  --bg: #070e0a; --panel: #101b13; --line: #1e3a26; --text: #e4f5e6; --dim: #7fa588;
+  --accent: #4ade80; --ok: #22c55e; --bad: #f87171; --warn: #eab308;
+  --bg-alt: #0b1710; --card: #132318; --border: #264a31;
+  --glass: rgba(16, 34, 22, 0.66); --glass-strong: rgba(16, 34, 22, 0.88);
+  --glow: 0 0 12px rgba(34, 197, 94, 0.5);
+}
+body.light {
+  --bg: #e9f5ec; --panel: #d8ecdd; --line: #a9ccb3; --text: #143021; --dim: #4f6f59;
+  --accent: #16a34a; --ok: #15803d; --bad: #dc2626; --warn: #ca8a04;
+  --bg-alt: #f4fbf5; --card: #eef8f0; --border: #b6d8c0;
+  --glass: rgba(233, 245, 236, 0.75); --glass-strong: rgba(233, 245, 236, 0.94);
+}
+body.light::before {
+  background:
+    radial-gradient(1100px circle at 15% 8%, rgba(22, 163, 74, 0.18), transparent 65%),
+    radial-gradient(900px circle at 85% 85%, rgba(163, 230, 53, 0.14), transparent 60%),
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(20, 48, 33, .02) 9px 10px);
+  filter: blur(6px);
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--text);
+       font: 14px/1.55 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+       /* Backdrop: the whole app is a background image (mesh gradient + glow + grid) */
+       background: linear-gradient(125deg, #07140c 0%, #0d2a17 40%, #0a1f14 100%);
+       background-size: 400% 400%;
+       animation: meshPulse 16s ease-in-out infinite alternate; }
+@keyframes meshPulse { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background:
+    radial-gradient(1100px circle at 15% 8%, rgba(34, 197, 94, 0.14), transparent 65%),
+    radial-gradient(900px circle at 85% 85%, rgba(163, 230, 53, 0.10), transparent 60%),
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(34, 197, 94, .018) 9px 10px);
+  filter: blur(2.5px); pointer-events: none; z-index: -1;
+}
+header { padding: 20px 24px 14px; border-bottom: 1px solid var(--line); position: relative;
+          backdrop-filter: blur(12px); background: var(--glass); }
+h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: 1.4px; font-weight: 900;
+     background: linear-gradient(90deg, #22c55e 0%, #a3e635 55%, #eab308 100%);
+     -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 span { font-weight: 900; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+              font-size: 24px; color: #06121f; background: linear-gradient(135deg, #22c55e, #a3e635);
+              box-shadow: 0 0 22px rgba(34, 197, 94, .55); animation: reptilePulse 3s ease-in-out infinite alternate; }
+@keyframes reptilePulse { to { box-shadow: 0 0 36px rgba(163, 230, 53, .75); transform: scale(1.05) rotate(-3deg); } }
+body.light .brand-mark { background: linear-gradient(135deg, #16a34a, #65a30d); }
+.sub { color: var(--dim); font-size: 12.5px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--dim); }
+.chip b { color: var(--text); font-weight: 600; }
+.chip.ok { border-color: #1f6f37; color: var(--ok); }
+.chip.bad { border-color: #6e2320; color: var(--bad); }
+.chip.warn { border-color: #5c4413; color: var(--warn); }
+.chip.run { border-color: #1f6f37; color: var(--accent); }
+.chip.idle { color: var(--dim); }
+.chip.active { animation: pulse 1.6s ease infinite; }
+@keyframes pulse { 50% { opacity: .6; } }
+.theme-toggle { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px;
+                border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+                cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.theme-toggle > div { width: 20px; height: 20px; background: var(--accent); border-radius: 50%; transition: transform .3s; }
+body.light .theme-toggle > div { background: #f87171; transform: rotate(180deg); }
+.hero { position: absolute; top: 16px; right: 30px; color: var(--dim); font-size: 12px; display: flex; gap: 8px; }
+.hero .pill { font-variant-numeric: tabular-nums; }
+.pill { font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); background: var(--panel); }
+.pill.ok { color: var(--ok); border-color: #1f6f37; }
+.pill.bad { color: var(--bad); border-color: #6e2320; }
+.pill.warn { color: var(--warn); border-color: #5c4413; }
+.pill.idle { color: var(--dim); }
+.pill.run { color: var(--accent); border-color: #1f6f37; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 22px 24px 80px; }
+.composer { background: var(--glass); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+            backdrop-filter: blur(12px); box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+textarea { width: 100%; min-height: 92px; resize: vertical; background: #0a140d;
+           color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 11px; font: inherit; }
+body.light textarea { background: #fff; }
+textarea:focus { outline: none; border-color: var(--accent); }
+.row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { background: var(--accent); color: #06121f; border: 0; border-radius: 8px;
+         padding: 9px 16px; font-weight: 700; cursor: pointer; font: inherit; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+button.icon { background: var(--bg-alt); border: 1px solid var(--line); color: var(--text); border-radius: 999px; font-size: 11px; padding: 4px 10px; font-weight: 600; }
+.model-select { display: flex; align-items: center; gap: 8px; color: var(--dim); margin-top: 10px; font-size: 12.5px; }
+.model-select select { background: var(--card); color: var(--text); border: 1px solid var(--border);
+                       border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+.hint { color: var(--dim); font-size: 12px; }
+.banner { margin-top: 14px; padding: 10px 13px; border-radius: 8px; font-size: 13px;
+          border: 1px solid #6e2320; color: #ffb4ae; background: #1b1113b3; display: none; }
+body.light .banner { border-color: #f87171; color: #7f1d1d; background: #fff1f2; }
+
+section { margin-top: 26px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .9px; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
+.plan { background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+        backdrop-filter: blur(12px); box-shadow: 0 2px 14px rgba(0,0,0,.3); }
+.plan h3 { margin: 0 0 8px; font-size: 15px; }
+.assume { color: var(--dim); font-size: 12.5px; margin: 2px 0; }
+
+.steps-grid { display: grid; gap: 10px; }
+.step { background: var(--glass); border: 1px solid var(--line); border-radius: 12px;
+        backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,.22); }
+.step .head { display: flex; align-items: center; gap: 10px; padding: 13px 16px; }
+.n { color: var(--dim); font-variant-numeric: tabular-nums; }
+.t { font-weight: 600; flex: 1; font-size: 14px; }
+.badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.badge.run { color: var(--accent); border-color: #1f6f37; }
+.badge.ok { color: var(--ok); border-color: #1f6f37; }
+.badge.bad { color: var(--bad); border-color: #6e2320; }
+.badge.warn { color: var(--warn); border-color: #5c4413; }
+.meta { padding: 0 16px 6px; color: var(--dim); font-size: 12px; line-height: 1.45; }
+details { border-top: 1px solid var(--line); }
+summary { padding: 8px 16px; cursor: pointer; color: var(--dim); font-size: 12.5px; }
+pre { margin: 0; padding: 12px 14px; background: #0a140d; border-top: 1px solid var(--line);
+      overflow: auto; max-height: 420px; font: 12.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+body.light pre { background: #f8fafc; }
+.files { padding: 4px 16px 10px; font-size: 12.5px; color: var(--ok); display: flex; flex-wrap: wrap; gap: 8px; }
+.issues { padding: 0 16px 10px; font-size: 12.5px; color: var(--warn); }
+.issues li { margin-left: 16px; }
+
+.progress { padding: 12px 24px 0; }
+.progress .wrap { height: 5px; border-radius: 999px; background: #14181d; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+body.light .progress .wrap { background: #e2e8f0; }
+.progress .bar { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #14532d, #22c55e); transition: width .35s ease; box-shadow: var(--glow); }
+.progress .bar { background: linear-gradient(90deg, #14532d, #22c55e); }
+body.light .progress .bar { background: linear-gradient(90deg, #0f7a4a, #2563eb); }
+.progress.done .bar { background: linear-gradient(90deg, #14532d, #22c55e); }
+.progress .label { margin-top: 5px; font-size: 12px; color: var(--dim); }
+.pipeline { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.pipe-step { flex: 1 1 120px; min-width: 110px; background: var(--panel); border: 1px solid var(--line);
+             border-radius: 8px; padding: 8px 10px; color: var(--dim); font-size: 11.5px; }
+.pipe-step .num { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.pipe-step .title { color: var(--text); font-weight: 600; }
+.pipe-step .desc { display: block; margin-top: 2px; color: var(--dim); font-size: 10.5px; }
+.pipe-step.done { border-color: #1f6f37; }
+.pipe-step.done .num { color: var(--ok); }
+.pipe-step.active { border-color: var(--accent); background: rgba(34, 197, 94, .10); }
+.pipe-step.fail { border-color: #6e2320; color: var(--bad); }
+.pipe-step.fail .num { color: var(--bad); }
+@keyframes crawl { from { left: -6%; } to { left: 96%; } }
+.bg-reptile { position: fixed; right: -70px; bottom: -90px; z-index: -1; pointer-events: none;
+              display: flex; flex-direction: column; align-items: center; opacity: .2;
+              filter: drop-shadow(0 0 30px rgba(34, 197, 94, .75)); animation: floatReptile 9s ease-in-out infinite; }
+.bg-reptile .mind { position: relative; width: 260px; height: 200px; display: flex; align-items: center; justify-content: center; }
+.bg-reptile .brain { font-size: 180px; line-height: 1; position: relative; z-index: 2; animation: brainPulse 2.6s ease-in-out infinite alternate; }
+.bg-reptile .aura { position: absolute; inset: -80px; border-radius: 50%;
+                    background: radial-gradient(circle, rgba(163, 230, 53, .42), rgba(34, 197, 94, .12) 45%, transparent 72%);
+                    animation: auraPulse 2.5s ease-in-out infinite alternate; }
+.bg-reptile .rays { position: absolute; inset: 0; }
+.bg-reptile .rays i { position: absolute; left: 50%; top: 50%; width: 250px; height: 5px; border-radius: 999px;
+                      background: linear-gradient(90deg, rgba(163, 230, 53, .9), transparent 85%);
+                      transform-origin: 0 50%; transform: rotate(var(--r)) scaleX(.35);
+                      animation: rayOut 2.2s ease-in-out infinite alternate; }
+@keyframes rayOut { to { transform: rotate(var(--r)) scaleX(1.2); opacity: .25; } }
+@keyframes auraPulse { to { transform: scale(1.18); opacity: .6; } }
+.bg-reptile .synapse { width: 8px; height: 80px; margin-top: -24px; border-radius: 999px;
+                       background: linear-gradient(180deg, #a3e635, rgba(163, 230, 53, 0));
+                       box-shadow: 0 0 22px #a3e635; animation: synapsePulse 1.3s ease-in-out infinite alternate; }
+@keyframes synapsePulse { to { height: 115px; opacity: .45; } }
+.bg-reptile .lizard { font-size: 300px; line-height: .9; transform: scaleX(-1); }
+@keyframes floatReptile { 50% { transform: translateY(-18px) rotate(2deg); } }
+@keyframes brainPulse { to { filter: brightness(1.5) drop-shadow(0 0 26px rgba(163, 230, 53, .95)); transform: scale(1.09); } }
+body.light .bg-reptile { opacity: .11; }
+.loader { display: none; align-items: center; gap: 9px; margin-top: 9px; color: var(--dim); font-size: 12px; }
+.loader.on { display: flex; }
+.loader .track { position: relative; flex: 1; height: 18px; border-radius: 999px; overflow: hidden;
+                 background: rgba(34, 197, 94, .07); border: 1px solid var(--line); }
+.loader .fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: linear-gradient(90deg, rgba(34, 197, 94, .28), rgba(163, 230, 53, .55)); transition: width .4s ease; }
+.loader .scales { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(163, 230, 53, .38) 0 3px, transparent 3px 12px);
+                  background-size: 24px 100%; animation: scaleSlide .9s linear infinite; }
+@keyframes scaleSlide { to { background-position: 24px 0; } }
+.loader .gecko { position: absolute; top: -5px; font-size: 20px; animation: crawl 3.2s linear infinite;
+                 filter: drop-shadow(0 0 7px rgba(163, 230, 53, .9)); }
+.loader .gecko i { display: inline-block; font-style: normal; animation: wag .35s ease-in-out infinite alternate; }
+@keyframes wag { from { transform: rotate(-10deg) translateY(0) scaleX(1); } to { transform: rotate(10deg) translateY(-3px) scaleX(1.06); } }
+.loader .dots::after { content: ''; animation: dots 1.4s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+.loader .pct { font-variant-numeric: tabular-nums; color: var(--ok); font-weight: 800; min-width: 38px; text-align: right; }
+.loopback { display: none; align-items: center; gap: 9px; margin-top: 9px; padding: 8px 12px;
+            border-radius: 8px; border: 1px solid #1f6f37; background: rgba(34, 197, 94, .08);
+            color: var(--ok); font-size: 12.5px; animation: loopPulse 1.2s ease-in-out infinite alternate; }
+.loopback.on { display: flex; }
+@keyframes loopPulse { to { background: rgba(163, 230, 53, .16); } }
+.loopback .arrows { display: inline-block; font-size: 17px; letter-spacing: -3px; animation: backArrows 1s linear infinite; }
+@keyframes backArrows { 50% { opacity: .3; transform: translateX(-5px); } }
+
+.history-tools { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+#jobFilter { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+             padding: 7px 11px; font: inherit; font-size: 12.5px; min-width: 240px; }
+#jobFilter:focus { outline: none; border-color: var(--accent); }
+.star { background: none; border: 0; cursor: pointer; color: var(--warn); font-size: 16px; padding: 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--dim); font-weight: 600; }
+td .excerpt { color: var(--dim); max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+tr.active td { background: rgba(34, 197, 94, .08); }
+td.status-ok { color: var(--ok); } td.status-bad { color: var(--bad); } td.status-warn { color: var(--warn); }
+td.status-run { color: var(--accent); } td.status-idle { color: var(--dim); }
+
+.artifact-cards { display: grid; gap: 8px; }
+.artifact-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.artifact-card .artifact-step { font-weight: 600; font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+.artifact-card .artifact-files { display: flex; flex-wrap: wrap; gap: 6px; }
+a.artifact-file { display: inline-block; background: var(--glass); border: 1px solid var(--border); border-radius: 8px;
+                  padding: 4px 10px; margin: 0; color: var(--accent); font-size: 12.5px; text-decoration: none;
+                  backdrop-filter: blur(8px); }
+a.artifact-file:hover { color: var(--ok); }
+
+.tab-nav { display: flex; justify-content: center; margin: 20px 0; }
+.tab-btn { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 8px 16px;
+           margin: 0 4px; cursor: pointer; color: var(--dim); font-size: 12px; font-weight: 600;
+           transition: all .3s; white-space: nowrap; font: inherit; }
+.tab-btn.active { background: var(--accent); color: #06121f; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3); }
+.system-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.system-card { background: var(--glass); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.system-card b { display: block; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+.system-card span { font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.presets button { background: var(--panel); border: 1px solid var(--line); color: var(--dim); border-radius: 999px;
+                  padding: 5px 12px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.presets button:hover { color: var(--accent); border-color: var(--accent); }
+.tab-btn:hover:not(.active) { background: var(--bg-alt); color: var(--text); }
+
+/* job detail modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+body.light .modal { background: rgba(20,30,40,.6); }
+.modal-card { background: var(--glass-strong); border: 1px solid var(--line); border-radius: 14px; width: 860px; max-width: 95vw; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column;
+               backdrop-filter: blur(16px); box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+.modal-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.modal-head h3 { margin: 0; font-size: 15px; }
+.modal-close { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; color: var(--text); font-size: 14px; padding: 0; margin-left: auto; }
+.modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+.modal-section { background: var(--glass); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+                 backdrop-filter: blur(10px); }
+.modal-section h4 { margin: 0 0 8px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+.modal-timeline { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.modal-timeline:empty { padding: 8px 0; }
+.event-filters { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+.event-filters button { background: var(--panel); border: 1px solid var(--line); color: var(--dim); border-radius: 999px;
+                        padding: 4px 10px; font-size: 11px; cursor: pointer; }
+.event-filters button.active { background: var(--accent); color: #06121f; border-color: var(--accent); }
+.modeline { font-size: 12.5px; display: flex; gap: 10px; }
+.modaline .n { color: var(--dim); }
+.modal-artifact { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.modal-artifact .artifact-file { max-width: 100%; }
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.modal-btn { background: var(--accent); color: #06121f; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font: inherit; }
+.modal-btn:disabled { opacity: .5; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<div class="bg-reptile" aria-hidden="true"><div class="mind"><div class="aura"></div><div class="rays"><i style="--r:0deg"></i><i style="--r:45deg"></i><i style="--r:90deg"></i><i style="--r:135deg"></i><i style="--r:180deg"></i><i style="--r:225deg"></i><i style="--r:270deg"></i><i style="--r:315deg"></i></div><span class="brain">🧠</span></div><span class="synapse"></span><span class="lizard">🦎</span></div>
+<header>
+  <div class="brand">
+    <div class="brand-mark">🦎</div>
+    <div>
+      <h1>MR MEGA MIND <span>AI</span></h1>
+      <div class="sub">Arkitekt → Planner → Worker → Omplanerare/Debugger → Worker → Tester → Klart. En tankemaskin som bygger hela projektet åt dig.</div>
+    </div>
+  </div>
+  <div class="chips" id="chips"><span class="pill chip">🦎 kontrollerar…</span></div>
+  <div class="hero" id="hero" style="display:none">job <b class="jobId">—</b> <b class="pill" id="jobStatus">—</b> <span class="muted" id="jobDuration" style="margin-left:10px"></span></div>
+  <button class="theme-toggle" id="themeToggle" title="Byt tema"><div></div></button>
+</header>
+
+<div class="progress" id="progress" style="display:none"><div class="wrap"><div class="bar" id="bar"></div></div><div class="label" id="progressLabel"></div><div class="pipeline" id="pipeline"></div><div class="loader" id="loader"><span class="txt">🦎 Bygger<span class="dots"></span></span><div class="track"><div class="fill" id="loaderFill"></div><div class="scales"></div><span class="gecko"><i>🦎</i></span></div><span class="pct" id="loaderPct">0%</span></div><div class="loopback" id="loopBack"><span class="arrows">↩↩↩</span><span id="loopBackText">Uppgiften går tillbaka i ledet</span></div></div>
+
+<main>
+  <div class="composer">
+    <textarea id="goal" placeholder="Vad ska byggas? Skriv en tydlig goal – t.ex. 'En Node CLI som konverterar CSV till JSON med tester och README'"></textarea>
+    <div class="row" id="actionsRow"></div>
+    <div class="presets" id="presets"></div>
+    <div class="model-select" id="modelRow"></div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <section id="planSec" style="display:none"><h2>Plan</h2><div class="plan" id="plan"></div></section>
+  <section id="stepsSec" style="display:none"><h2>Steg</h2><div class="steps-grid" id="steps"></div></section>
+  <section id="artifactsSec" style="display:none"><h2>Artefakter</h2><label class="hint" style="display:block;margin-bottom:8px"><input type="checkbox" id="latestOnly" /> Endast senaste version av varje fil</label><div class="artifact-cards" id="artifacts"></div></section>
+  <section id="jobsSec" style="display:none"><h2>Jobbhistorik</h2>
+    <div class="history-tools"><input id="jobFilter" type="text" placeholder="Sök jobb, mål eller status…" /><label class="hint"><input type="checkbox" id="favOnly" /> ★ Endast favoriter</label><button class="icon" id="exportHistory">⬇ Exportera historik</button><button class="icon" id="clearFinished">🧹 Rensa avslutade</button></div>
+    <table class="history"><thead><tr><th>Job</th><th>Status</th><th>Mål</th><th>Steg</th><th>Artefakter</th><th>Avslutat</th><th></th></tr></thead>
+      <tbody id="jobsBody"></tbody></table>
+  </section>
+  <section id="systemSec" style="display:none"><h2>Systemstatus</h2><div class="system-grid" id="system"></div></section>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="plan">Plan</button>
+    <button class="tab-btn" data-tab="steps">Steg</button>
+    <button class="tab-btn" data-tab="artifacts">Artefakter</button>
+    <button class="tab-btn" data-tab="jobs">Historik</button>
+    <button class="tab-btn" data-tab="system">System</button>
+  </div>
+</main>
+
+<div class="modal" id="jobModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <span class="pill" id="modalStatus">—</span>
+      <button class="modal-close" id="modalClose" aria-label="Stäng">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section"><h4>Händelser</h4><div class="event-filters" id="eventFilters"><button data-filter="all" class="active">Alla</button><button data-filter="steps">Steg</button><button data-filter="debug">Debug &amp; test</button><button data-filter="artifacts">Artefakter</button><button data-filter="errors">Fel</button></div><div class="modal-timeline" id="modalTimeline"><span class="hint">Inga händelser ännu.</span></div></div>
+      <div class="modal-section" id="modalPlanSection" style="display:none"><h4>Plan</h4><div id="modalPlan"></div></div>
+      <div class="modal-section" id="modalStepsSection" style="display:none"><h4>Steg</h4><div class="modal-timeline" id="modalSteps"></div></div>
+      <div class="modal-section" id="modalArtifactsSection" style="display:none"><h4>Artefakter</h4><div id="modalArtifacts"></div></div>
+      <div class="modal-section"><h4>Anteckning</h4><textarea id="jobNote" placeholder="Skriv en personlig anteckning om jobbet..."></textarea><div class="modal-actions" style="margin-top:8px"><button class="modal-btn" id="saveNote">Spara anteckning</button></div></div>
+      <div class="modal-section"><h4>Åtgärder</h4><div class="modal-actions" id="modalActions"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+
+const api = async (path, opts) => {
+  const r = await fetch(path, opts);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+};
+
+let activeJob = null;
+let currentState = null;
+let models = { planner: [], worker: [] };
+let progress = { total: 0, done: 0, phase: '' };
+let progressBoost = 0;
+let es = null;
+let reconnects = 0;
+let healthOk = false;
+let lastHealth = null;
+
+function showBanner(msg) {
+  const b = $('#banner'); b.textContent = msg; b.style.display = 'block';
+  clearTimeout(showBanner.t); showBanner.t = setTimeout(() => { b.style.display = 'none'; }, 6000);
+}
+function hideBanner() { $('#banner').style.display = 'none'; }
+function setDisabled(id, disabled) { const el = $(id); if (el) el.disabled = disabled; }
+
+function setProgress(total, done, phase) {
+  progress.total = total || 0; progress.done = done || 0; progress.phase = phase || '';
+  const pct = progress.total ? Math.max(0, Math.min(100, Math.round(((progress.done + progressBoost) / progress.total) * 100))) : 0;
+  $('#loaderPct').textContent = pct + '%';
+  $('#loaderFill').style.width = pct + '%';
+  $('#bar').style.width = pct + '%';
+  $('#progressLabel').textContent = progress.total
+    ? `${pct}% · ${progress.done} / ${progress.total} steg${progress.phase ? ' · ' + progress.phase : ''}`
+    : `0% · ${progress.phase || 'väntar på jobb'}`;
+  $('#progress').style.display = 'block';
+  const busy = ['running', 'queued', 'planned', 'architect', 'planning', 'replanning', 'workerfix', 'testing', 'step_start', 'review', 'debug'].includes(String(progress.phase));
+  $('#loader').classList.toggle('on', busy);
+}
+
+const PIPELINE_STEPS = [
+  { key: 'architect', title: 'Arkitekt', desc: 'Bygger grunden' },
+  { key: 'planning', title: 'Planner', desc: 'DeepSeek skriver planen' },
+  { key: 'worker', title: 'Worker', desc: 'Qwen bygger stegen' },
+  { key: 'debugger', title: 'Omplanerare/Debugger', desc: 'AI som passar uppgiften' },
+  { key: 'workerfix', title: 'Worker fix', desc: 'Bygger om vid behov' },
+  { key: 'tester', title: 'Tester', desc: '100 % – annars tillbaka i ledet' },
+  { key: 'done', title: 'Klart', desc: 'Redo att användas' },
+];
+const PHASE_KEY = {
+  architect: 'architect', planning: 'planning', planned: 'planning',
+  step_start: 'worker', review: 'worker', worker: 'worker',
+  debug: 'debugger', replanning: 'debugger',
+  workerfix: 'workerfix',
+  retrying: 'worker',
+  testing: 'tester', completion_check: 'tester', completion: 'tester', final_review: 'tester',
+  done: 'done', error: 'done',
+};
+function showLoopBack(msg) {
+  $('#loopBackText').textContent = msg || 'Uppgiften går tillbaka i ledet';
+  $('#loopBack').classList.add('on');
+}
+function clearLoopBack() { $('#loopBack').classList.remove('on'); }
+
+function statusToKey(s, state) {
+  if (s === 'running') return state && state.plan ? 'worker' : 'planning';
+  return ({ queued: 'architect', planned: 'planning', done: 'done', error: 'done', cancelled: 'done' }[s] || 'architect');
+}
+function renderPipeline(key, status) {
+  const idx = Math.max(0, PIPELINE_STEPS.findIndex(s => s.key === key));
+  const failed = status === 'error' || status === 'cancelled';
+  $('#pipeline').innerHTML = PIPELINE_STEPS.map((s, i) => {
+    const cls = failed && i === idx ? 'fail' : i < idx ? 'done' : i === idx ? 'active' : '';
+    const extra = s.key === 'worker' && progress.total ? ` (${progress.done}/${progress.total})` : '';
+    return `<div class="pipe-step ${cls}"><span class="num">${i + 1}</span><span class="title">${esc(s.title)}</span><span class="desc">${esc(s.desc + extra)}</span></div>`;
+  }).join('');
+}
+
+function updateTheme() {
+  const light = document.body.classList.contains('light');
+  const dot = document.createElement('div');
+  dot.style.cssText = 'width:20px;height:20px;margin:8px;background:' + (light ? '#f87171' : '#4ade80') + ';border-radius:50%;transition:transform .3s;transform:' + (light ? 'rotate(180deg)' : 'rotate(0deg)') + ';';
+  $('#themeToggle').replaceChildren(dot);
+}
+function toggleTheme() { document.body.classList.toggle('light'); localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark'); updateTheme(); }
+if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+
+// ---------- health ----------
+async function health() {
+  try {
+    const h = await api('/api/health');
+    models = { planner: h.modelsAvailable?.planner || [h.planner.model], worker: h.modelsAvailable?.worker || [h.worker.model] };
+    lastHealth = h;
+    renderSystem(h);
+    renderModelSelectors(h);
+    const chip = (label, state, extra = '') => `<span class="chip ${state}">${label}${extra ? ' <b>' + esc(extra) + '</b>' : ''}</span>`;
+    const act = h.queue?.running ? 'active' : (h.queue?.queued ? 'warn' : 'idle');
+    healthOk = h.ok;
+    $('#chips').innerHTML = [
+      chip('ollama', h.ollama.up ? 'ok' : 'bad', h.ollama.up ? 'up' : 'down'),
+      chip('arkitekt', h.architect?.installed ? 'ok' : 'bad', h.architect?.model || 'i ledet'),
+      chip('planner', h.planner.installed ? 'ok' : 'bad', h.planner.model),
+      chip('worker', h.worker.installed ? 'ok' : 'bad', h.worker.provider + ' · ' + h.worker.model),
+      chip('claude', h.worker.claudeReady ? 'ok' : 'warn', h.worker.claudeReady ? 'key' : 'local'),
+      chip('kö', act, `${h.queue?.running || 0}+${h.queue?.queued || 0}`),
+    ].join('');
+    setDisabled('#run', !h.ok);
+    $('#hint').textContent = h.ok ? `Lokala modeller – planner ${h.planner.model} · worker ${h.worker.model}` : 'Klara. Se korten ovan.';
+    if (!h.ok) showBanner('Health: ' + JSON.stringify({ ollama: h.ollama.up, planner: h.planner.installed, worker: h.worker.installed }));
+  } catch (e) {
+    healthOk = false;
+    $('#chips').innerHTML = '<span class="chip bad">server oåtkomlig</span>';
+    showBanner(e.message);
+  }
+  updateTheme();
+}
+
+function renderSystem(h) {
+  const card = (label, value) => `<div class="system-card"><b>${esc(label)}</b><span>${esc(String(value))}</span></div>`;
+  const wd = h.watchdog || {};
+  $('#system').innerHTML = [
+    card('Ollama', h.ollama.up ? 'upp (' + h.ollama.base + ')' : 'nere'),
+    card('Version', h.version),
+    card('Arkitekt', (h.architect && h.architect.model) + (h.architect && h.architect.installed ? ' ✓' : ' ✗')),
+    card('Planner', h.planner.model + (h.planner.installed ? ' ✓' : ' ✗')),
+    card('Worker', h.worker.provider + ' · ' + h.worker.model + (h.worker.installed ? ' ✓' : ' ✗')),
+    card('Kö', (h.queue && h.queue.running) + ' igång / ' + (h.queue && h.queue.queued) + ' väntar'),
+    card('Jobb i minnet', h.jobs),
+    card('Upptime', Math.round((h.uptimeMs || 0) / 60000) + ' min'),
+    card('Jobb-timeout', h.jobTimeoutMs ? Math.round(h.jobTimeoutMs / 60000) + ' min' : 'av'),
+    card('Max fixvarv', h.maxFixRounds),
+    card('Watchdog', `var ${Math.round((wd.intervalMs||30000)/1000)}s · omstarter ${wd.restarts||0}${wd.lastRestartAt ? ' · senast ' + new Date(wd.lastRestartAt).toLocaleTimeString('sv') : ''}`),
+    card('Data', h.dataDir),
+    card('Installerade modeller', (h.modelsInstalled || []).map(m => m.name).join(', ') || '—'),
+    `<div class="system-card"><b>Självläkning</b><span><button class="icon" id="selfHealBtn">Starta/återställ Ollama</button></span></div>`,
+  ].join('');
+  $('#selfHealBtn')?.addEventListener('click', async () => {
+    const btn = $('#selfHealBtn'); btn.disabled = true; btn.textContent = 'Kör självläkning…';
+    try {
+      const r = await api('/api/system/self-heal', { method: 'POST' });
+      showBanner(r.ok ? 'Ollama svarar.' : 'Ollama svarar inte ännu – watchdog försöker igen.');
+      await health();
+    } catch (e) { showBanner('Självläkning misslyckades: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'Starta/återställ Ollama'; }
+  });
+}
+
+function renderModelSelectors(h) {
+  const row = $('#modelRow');
+  row.style.display = (models.planner.length || models.worker.length) ? 'flex' : 'none';
+  row.innerHTML = '';
+  const makeSel = (ids, current) => {
+    const sel = document.createElement('select');
+    for (const m of ids) sel.add(new Option(m, m, m === current));
+    return sel;
+  };
+  const ps = makeSel(models.planner, h.planner.model);
+  ps.addEventListener('change', () => updateSettings({ plannerModel: ps.value }));
+  const ws = makeSel(models.worker, h.worker.model);
+  ws.addEventListener('change', () => updateSettings({ workerModel: ws.value }));
+  row.appendChild(document.createTextNode('Modell: '));
+  row.appendChild(ps);
+  row.appendChild(ws);
+}
+
+async function updateSettings(body) {
+  try {
+    const j = await api('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    showBanner(`Modellswitching uppdaterat: planner ${j.planner} · worker ${j.worker}.`);
+    await health();
+  } catch (e) { showBanner('Kunde inte uppdatera modeller: ' + e.message); }
+}
+
+// ---------- plan / steps ----------
+function renderPlan(plan, degraded) {
+  $('#planSec').style.display = 'block';
+  $('#plan').innerHTML = `<h3>${esc(plan.title)}${degraded ? ' <span class="badge warn">degraded</span>' : ''}</h3>` +
+    (plan.assumptions || []).map(a => `<div class="assume">· ${esc(a)}</div>`).join('') +
+    (plan.steps || []).map(s => `<div class="assume" style="margin-top:8px"><b>${s.n}. ${esc(s.title)}</b> — ${esc(s.acceptance)}</div>`).join('');
+  setProgress((plan.steps || []).length, progress.done || 0);
+}
+
+function renderSteps(steps) {
+  $('#stepsSec').style.display = 'block';
+  $('#steps').innerHTML = (steps || []).map(s => `
+    <div class="step" id="step-${s.n}">
+      <div class="head"><span class="n">${s.n}</span><span class="t">${esc(s.title)}</span><span class="badge">${s.ok ? 'slutförd' : 'köad'}</span></div>
+      <div class="meta">${esc(s.acceptance || '')}</div>
+    </div>`).join('');
+  setProgress((steps || []).length, (steps || []).filter(s => s.ok).length);
+}
+
+function stepEl(n) { return document.getElementById('step-' + n); }
+function setBadge(n, cls, text) {
+  const el = stepEl(n); if (!el) return;
+  const b = el.querySelector('[data-role=badge]') || el.querySelector('.badge');
+  if (!b) return;
+  b.className = 'badge ' + cls; b.textContent = text;
+}
+function addDetail(n, html, cls = '') {
+  const el = stepEl(n); if (!el) return;
+  const d = document.createElement('div');
+  d.className = cls; d.innerHTML = html;
+  el.appendChild(d);
+}
+
+// ---------- events ----------
+function handle(ev) {
+  switch (ev.type) {
+    case 'snapshot': {
+      const st = ev.state;
+      if (st.plan) renderPlan(st.plan, st.degraded);
+      if (st.steps && st.steps.length) renderSteps(st.steps);
+      updateHero(st);
+      renderPipeline(statusToKey(st.status, st), st.status);
+      if (['done', 'error', 'cancelled'].includes(st.status)) closeES();
+      break;
+    }
+    case 'status':
+      if (currentState) updateHero(currentState);
+      progressBoost = ({ worker: 0.2, review: 0.5, replanning: 0.8, workerfix: 0.85, testing: 0.95 })[ev.phase] || 0;
+      if (['replanning', 'workerfix'].includes(ev.phase)) showLoopBack('↩ Uppgiften går tillbaka – Worker bygger om');
+      if (progress.total) setProgress(progress.total, progress.done, ev.phase);
+      renderPipeline(PHASE_KEY[ev.phase] || 'worker', currentState?.status);
+      break;
+    case 'plan':
+      renderPlan(ev.plan, ev.degraded);
+      break;
+    case 'step_start':
+      progressBoost = 0.2;
+      if (progress.total) setProgress(progress.total, progress.done, 'worker');
+      setBadge(ev.n, 'run', 'bygger');
+      renderPipeline('worker', currentState?.status);
+      break;
+    case 'review':
+      progressBoost = 0.5;
+      if (progress.total) setProgress(progress.total, progress.done, 'review');
+      if (!ev.ok) {
+        addDetail(ev.n, `<ul class="issues">${ev.issues.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`, 'issues');
+        setBadge(ev.n, 'run', 'reparerar');
+      }
+      break;
+    case 'step_done': {
+      progressBoost = 0;
+      clearLoopBack();
+      setBadge(ev.n, 'ok', 'slutförd');
+      const el = stepEl(ev.n);
+      if (el) {
+        const det = document.createElement('details');
+        det.innerHTML = `<summary>utdata · ${esc(ev.output.length)} tecken</summary><pre>${esc(ev.output)}</pre>`;
+        el.appendChild(det);
+      }
+      if (ev.files && ev.files.length) addDetail(ev.n, `filer: ${ev.files.map(esc).join(', ')}`, 'files');
+      setProgress(progress.total, progress.done + 1);
+      break;
+    }
+    case 'debug':
+      progressBoost = 0.7;
+      if (progress.total) setProgress(progress.total, progress.done, 'debug');
+      renderPipeline('debugger', currentState?.status);
+      if (ev.ok === false) showLoopBack('↩ Omplaneraren krävde fix – tillbaka till Worker');
+      break;
+    case 'completion_check':
+      progressBoost = 0.9;
+      if (progress.total) setProgress(progress.total, progress.done, 'testing');
+      renderPipeline('tester', currentState?.status);
+      if (ev.ok === false) showLoopBack('↩ Testern sa nej – tillbaka till Worker igen');
+      else clearLoopBack();
+      break;
+    case 'final_review': renderPipeline('completion', currentState?.status); break;
+    case 'artifact': progressBoost = 0.6; break; // rendered after completion
+    case 'done': {
+      clearLoopBack();
+      renderPipeline('done', 'done');
+      setProgress(progress.total, progress.total, 'klar');
+      closeES();
+      loadArtifacts(activeJob);
+      refreshHistory();
+      showBanner('Jobb klart – artefakter under menyn Artefakter.');
+      break;
+    }
+    case 'error':
+      closeES();
+      updateHero(currentState ? { ...currentState, status: 'error' } : null);
+      renderPipeline('done', 'error');
+      showBanner('Jobb misslyckades: ' + esc(ev.message));
+      refreshHistory();
+      break;
+    case 'cancelled':
+      closeES();
+      updateHero(currentState ? { ...currentState, status: 'cancelled' } : null);
+      renderPipeline('done', 'cancelled');
+      showBanner('Jobb avbrutet.');
+      refreshHistory();
+      break;
+  }
+}
+
+// ---------- job control ----------
+function updateHero(state) {
+  currentState = state;
+  const hero = $('#hero'); hero.style.display = state ? 'block' : 'none';
+  $('.jobId').textContent = state?.id || '—';
+  const badge = $('#jobStatus');
+  badge.className = 'pill';
+  badge.textContent = state?.status || '—';
+  badge.className += ' ' + ({ queued: 'idle', running: 'run', planned: 'warn', done: 'ok', error: 'bad', cancelled: 'warn' }[state?.status] || 'idle');
+  $('#jobDuration').textContent = state ? ('⏱ ' + jobDuration(state)) : '';
+  const canCancel = !!state && ['queued', 'running', 'planned'].includes(state.status);
+  const canApprove = !!state && !!state.planOnly && state.status === 'planned';
+  const done = state?.status === 'done';
+  $('#cancel').style.display = '';
+  $('#cancel').title = canCancel ? 'Stoppa det aktiva jobbet' : 'Inget jobb att stoppa';
+  $('#approve').style.display = canApprove ? '' : 'none';
+  $('#exportArtifacts').style.display = (activeJob && done) ? '' : 'none';
+  setDisabled('#cancel', !canCancel);
+  setDisabled('#approve', !canApprove);
+  setDisabled('#exportArtifacts', !activeJob || !done);
+  setDisabled('#run', !healthOk);
+}
+
+function closeES() { if (es) { es.close(); es = null; } reconnects = 0; }
+function connectES(id) {
+  closeES();
+  es = new EventSource(`/api/jobs/${id}/events`);
+  es.onmessage = m => {
+    try { handle(JSON.parse(m.data)); } catch {}
+  };
+  es.onerror = () => {
+    if (activeJob && ['queued', 'running', 'planned'].includes(currentState?.status)) {
+      reconnects++;
+      if (reconnects <= 5) setTimeout(() => connectES(activeJob), 1200 * reconnects);
+    } else closeES();
+  };
+}
+
+async function openJob(id) {
+  closeES();
+  activeJob = id;
+  try { history.replaceState(null, '', location.pathname + '?job=' + encodeURIComponent(id)); } catch {}
+  setProgress(0, 0, '');
+  try {
+    const state = await api(`/api/jobs/${id}`);
+    if (state.plan) renderPlan(state.plan, state.degraded);
+    if (state.steps && state.steps.length) renderSteps(state.steps);
+    updateHero(state);
+    renderPipeline(statusToKey(state.status, state), state.status);
+    setProgress(progress.total, progress.done, state.status);
+    if (['queued', 'running', 'planned'].includes(state.status)) connectES(id);
+  } catch (e) { showBanner(e.message); }
+  await loadArtifacts(id);
+  refreshHistory();
+}
+
+// ---------- artifacts ----------
+function renderArtifacts(data, id) {
+  $('#artifactsSec').style.display = 'block';
+  const latest = new Map();
+  for (const a of data.artifacts || []) {
+    const n = parseInt(a.step, 10) || 0;
+    for (const f of a.files || []) { const prev = latest.get(f); if (prev === undefined || n > prev) latest.set(f, n); }
+  }
+  const onlyLatest = $('#latestOnly').checked;
+  const cards = (data.artifacts || []).map(a => {
+    const files = (a.files || []).filter(f => !onlyLatest || latest.get(f) === parseInt(a.step, 10));
+    if (!files.length) return '';
+    return `
+    <div class="artifact-card">
+      <div class="artifact-step">Steg ${a.step}</div>
+      <div class="artifact-files">${files.map(f => `<a class="artifact-file" href="/api/jobs/${id}/artifact/download?step=${a.step}&file=${encodeURIComponent(f)}" title="${esc(f)}">${esc(f)}${latest.get(f) === parseInt(a.step, 10) ? ' <span class="badge ok">senaste</span>' : ''}</a>${/\.html?$/i.test(f) ? ` <a class="artifact-file" href="/api/jobs/${id}/artifact/download?step=${a.step}&file=${encodeURIComponent(f)}" target="_blank" title="Öppna appen">▶ Kör</a>` : ''}`).join(' ')}</div>
+    </div>`;
+  }).join('');
+  $('#artifacts').innerHTML = cards || '<span class="hint">Inga artefakter ännu.</span>';
+}
+async function loadArtifacts(id) {
+  if (!id) { $('#artifacts').innerHTML = ''; return; }
+  try { renderArtifacts(await api(`/api/jobs/${id}/artifact`), id); }
+  catch (e) { $('#artifactsSec').style.display = 'none'; }
+}
+
+async function exportJobArtifacts(id) {
+  const data = await api(`/api/jobs/${id}/artifact`);
+  let out = `# Artefakter – ${id}\n\n`;
+  for (const a of data.artifacts || []) {
+    for (const f of a.files || []) {
+      try {
+        const text = await (await fetch(`/api/jobs/${id}/artifact/download?step=${a.step}&file=${encodeURIComponent(f)}`)).text();
+        out += `── ${f}\n${text}\n\n`;
+      } catch {}
+    }
+  }
+  if (out.length < 60) return showBanner('Inga artefakter att exportera.');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([out], { type: 'text/plain' }));
+  link.download = `deepseek-artifacts-${id}.txt`;
+  link.click();
+}
+async function exportArtifacts() {
+  if (!activeJob) return showBanner('Inget jobb är aktivt.');
+  await exportJobArtifacts(activeJob);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); showBanner('Kopierat till urklipp.'); }
+  catch { showBanner('Kunde inte kopiera.'); }
+}
+
+async function exportHistory() {
+  try {
+    const data = await api('/api/export');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    link.download = 'mr-mega-mind-history.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showBanner('Historik exporterad (' + data.jobs.length + ' jobb).');
+  } catch (e) { showBanner('Kunde inte exportera: ' + e.message); }
+}
+
+async function clearFinished() {
+  const { jobs } = await api('/api/jobs').catch(() => ({ jobs: [] }));
+  const done = jobs.filter(j => ['done', 'error', 'cancelled'].includes(j.status));
+  if (!done.length) return showBanner('Inga avslutade jobb att rensa.');
+  if (!confirm(`Radera ${done.length} avslutade jobb?`)) return;
+  let n = 0;
+  for (const j of done) { try { await api(`/api/jobs/${j.id}`, { method: 'DELETE' }); n++; } catch {} }
+  showBanner(`Raderade ${n} avslutade jobb.`);
+  refreshHistory();
+}
+
+async function cloneJob(id) {
+  try {
+    const st = await api(`/api/jobs/${id}`);
+    const r = await api('/api/jobs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ goal: st.goal }) });
+    showBanner('Nytt jobb skapat: ' + r.id);
+    await openJob(r.id);
+  } catch (e) { showBanner('Kunde inte köra igen: ' + e.message); }
+}
+
+async function savePlan(id) {
+  try {
+    const j = await api(`/api/jobs/${id}/plan/download`);
+    const plan = j.plan || j;
+    const text = JSON.stringify(plan, null, 2);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    link.download = `plan-${id}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showBanner('Plan sparat som plan-' + id + '.json');
+  } catch (e) { showBanner('Kunde inte spara planen: ' + e.message); }
+}
+
+async function saveAll(id) {
+  try {
+    const [state, plan, arts] = await Promise.all([
+      api(`/api/jobs/${id}`),
+      api(`/api/jobs/${id}/plan/download`).catch(() => null),
+      api(`/api/jobs/${id}/artifact`).catch(() => ({ artifacts: [] })),
+    ]);
+    let out = `# Mr Mega Mind AI – jobb ${id}\n\nMål: ${state.goal || ''}\nStatus: ${state.status || ''}\n\n`;
+    if (plan) {
+      const p = plan.plan || plan;
+      out += `## Plan\n**${p.title || ''}**\n` + (p.steps || []).map(s => `${s.n}. ${s.title} – ${s.acceptance || ''}`).join('\n') + '\n\n';
+    }
+    out += '## Artefakter\n';
+    for (const a of arts.artifacts || []) for (const f of a.files || []) {
+      const text = await (await fetch(`/api/jobs/${id}/artifact/download?step=${a.step}&file=${encodeURIComponent(f)}`)).text();
+      out += `\n### ${a.step}/${f}\n\n\`\`\`\n${text}\n\`\`\`\n`;
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([out], { type: 'text/markdown' }));
+    link.download = `mr-mega-mind-${id}.md`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showBanner('Sparat som mr-mega-mind-' + id + '.md');
+  } catch (e) { showBanner('Kunde inte spara: ' + e.message); }
+}
+
+async function startEdit(id) {
+  let sec = document.getElementById('modalEditSection');
+  if (!sec) {
+    sec = document.createElement('div');
+    sec.className = 'modal-section';
+    sec.id = 'modalEditSection';
+    sec.innerHTML = `<h4>Redigera appen</h4><div class="hint">Skriv korrigeringarna – arkitekten bygger grunden igen och hela ledet kör om.</div><textarea id="editCorrections" placeholder="T.ex. gör knappen grön och lägg till en klickräknare..."></textarea><div class="modal-actions" style="margin-top:8px"><button class="modal-btn" id="sendRevision">Skicka till arkitekten</button></div>`;
+    document.querySelector('.modal-body').appendChild(sec);
+    document.getElementById('sendRevision').onclick = () => sendRevision(id);
+  }
+  sec.style.display = 'block';
+  document.getElementById('editCorrections').focus();
+}
+
+async function sendRevision(id) {
+  const corrections = document.getElementById('editCorrections').value.trim();
+  if (!corrections) return showBanner('Skriv korrigeringar först.');
+  try {
+    const r = await api(`/api/jobs/${id}/revise`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ corrections }) });
+    showBanner('Korrigeringar skickade till arkitekten – nytt jobb ' + r.id);
+    closeModal(); openJob(r.id);
+  } catch (e) { showBanner('Kunde inte skicka: ' + e.message); }
+}
+
+// ---------- job detail modal ----------
+let modalTimer = null;
+let currentEvents = [];
+let eventFilter = 'all';
+
+function statusBadgeCls(status) { return ({ queued: 'idle', running: 'run', planned: 'warn', done: 'ok', error: 'bad', cancelled: 'warn' }[status] || 'idle'); }
+
+function closeModal() {
+  if (modalTimer) { clearInterval(modalTimer); modalTimer = null; }
+  $('#jobModal').style.display = 'none';
+  $('#modalPlanSection').style.display = 'none';
+  $('#modalStepsSection').style.display = 'none';
+  $('#modalArtifactsSection').style.display = 'none';
+  $('#modalTimeline').innerHTML = '';
+  $('#modalSteps').innerHTML = '';
+  $('#modalArtifacts').innerHTML = '';
+  $('#modalActions').innerHTML = '';
+  const oldEdit = document.getElementById('modalEditSection');
+  if (oldEdit) oldEdit.remove();
+}
+
+function renderModalPlan(state) {
+  const sec = $('#modalPlanSection');
+  if (state?.plan) {
+    sec.style.display = 'block';
+    $('#modalPlan').innerHTML = `<h3>${esc(state.plan.title)}</h3>` +
+      (state.plan.assumptions || []).map(a => `<div class="assume">· ${esc(a)}</div>`).join('') +
+      (state.plan.steps || []).map(s => `<div class="assume" style="margin-top:8px"><b>${s.n}. ${esc(s.title)}</b> — ${esc(s.acceptance)}</div>`).join('');
+  } else sec.style.display = 'none';
+}
+
+function renderModalSteps(state) {
+  const sec = $('#modalStepsSection');
+  if (state?.steps?.length) {
+    sec.style.display = 'block';
+    $('#modalSteps').innerHTML = state.steps.map(s => `
+      <div class="step">
+        <div class="head"><span class="n">${s.n}</span><span class="t">${esc(s.title)}</span><span class="badge">${s.ok ? 'slutförd' : 'köad'}</span></div>
+        <div class="meta">${esc(s.acceptance || '')}</div>
+      </div>`).join('');
+  } else sec.style.display = 'none';
+}
+
+function modalEventHtml(e) {
+  const t = String(e.t || '').slice(11, 19);
+  let text;
+  if (e.type === 'assembled') text = `Leverans monterad: ${(e.files || []).join(', ')}`;
+  else if (e.type === 'debug') text = `Omplanerare/Debugger${e.model ? ' (' + e.model + ')' : ''} steg ${e.n}: ${e.ok ? 'ok' : 'fail'}${e.issues && e.issues.length ? ' – ' + e.issues.slice(0, 2).join('; ') : ''}`;
+  else if (e.type === 'completion_check') text = `Tester${e.model ? ' (' + e.model + ')' : ''}: ${e.ok ? '100 % klart' : 'inte klart – tillbaka i ledet'}${e.issues && e.issues.length ? ' – ' + e.issues.slice(0, 2).join('; ') : ''}`;
+  else if (e.type === 'final_review') text = `${e.ok ? 'Jobbet granskades – ok' : 'Jobbet granskades – ej'}${e.issues && e.issues.length ? ' – ' + e.issues.slice(0, 3).join('; ') : ''}`;
+  else if (e.type === 'artifact_verify') text = `Artefaktverifiering: ${(e.files || []).join(', ') || '—'} (saknas: ${(e.missing || []).join(', ') || '–'}, tomma: ${(e.empty || []).join(', ') || '–'})`;
+  else text = e.plan ? e.plan.title : (e.message || e.title || (e.output ? `${e.output.length} tecken` : JSON.stringify(e.n ?? e.path ?? '')));
+  return `<div class="modeline"><span class="n">${esc(t)}</span> <b>${esc(e.type || '?')}</b>${esc(String(text).slice(0, 110))}</div>`;
+}
+
+function renderTimeline(evs) {
+  currentEvents = evs;
+  const types = { steps: ['step_start', 'step_done', 'review'], debug: ['debug', 'completion_check', 'final_review'], artifacts: ['artifact', 'artifact_verify'], errors: ['error', 'cancelled'] };
+  const keep = eventFilter === 'all' ? evs : evs.filter(e => (types[eventFilter] || []).includes(e.type));
+  $('#modalTimeline').innerHTML = keep.map(modalEventHtml).join('') || '<span class="hint">Inga händelser i det här filtret.</span>';
+}
+
+async function refreshModal(id) {
+  try {
+    const state = await api(`/api/jobs/${id}`);
+    $('#modalTitle').textContent = `Mr Mega Mind AI · job ${id} · ⏱ ${jobDuration(state)}`;
+    const badge = $('#modalStatus');
+    badge.className = 'pill ' + statusBadgeCls(state.status);
+    badge.textContent = state.status || '—';
+    renderModalPlan(state);
+    renderModalSteps(state);
+    try {
+      const events = await api(`/api/jobs/${id}/events-log`);
+      renderTimeline(events);
+    } catch { $('#modalTimeline').innerHTML = '<span class="hint">Inga händelser.</span>'; }
+  } catch {}
+}
+
+async function regeneratePlan(id) {
+  try {
+    await api(`/api/jobs/${id}/plan/regenerate`, { method: 'POST' });
+    showBanner('Ny plan genererad.');
+    await refreshModal(id);
+  } catch (e) { showBanner('Kunde inte generera ny plan: ' + e.message); }
+}
+
+async function previewArtifact(id, step, f) {
+  try {
+    const text = await (await fetch(`/api/jobs/${id}/artifact/download?step=${step}&file=${encodeURIComponent(f)}`)).text();
+    const dlg = document.createElement('div');
+    dlg.className = 'modal';
+    dlg.innerHTML = `<div class="modal-card"><div class="modal-head"><h3>Förhandsvisning: ${esc(f)}</h3><button class="modal-btn" data-copy>Kopiera</button><button class="modal-close" aria-label="Stäng">✕</button></div><div class="modal-body"><pre style="max-height:60vh;font-size:12px">${esc(text)}</pre></div></div>`;
+    dlg.querySelector('.modal-close').addEventListener('click', () => dlg.remove());
+    dlg.querySelector('[data-copy]').addEventListener('click', () => copyText(text));
+    document.body.appendChild(dlg);
+  } catch (e) { showBanner('Kunde inte hämta filen: ' + e.message); }
+}
+
+async function openModal(id) {
+  closeModal();
+  const state = await api(`/api/jobs/${id}`);
+  $('#jobModal').style.display = 'flex';
+  $('#modalTitle').textContent = `Mr Mega Mind AI · job ${id} · ⏱ ${jobDuration(state)}`;
+  $('#jobNote').value = localStorage.getItem('mm-note-' + id) || '';
+  $('#saveNote').onclick = () => {
+    localStorage.setItem('mm-note-' + id, $('#jobNote').value);
+    showBanner('Anteckning sparad.');
+    refreshHistory();
+  };
+  const badge = $('#modalStatus');
+  badge.className = 'pill ' + statusBadgeCls(state.status);
+  badge.textContent = state.status || '—';
+  renderModalPlan(state);
+  renderModalSteps(state);
+  const arts = await api(`/api/jobs/${id}/artifact`);
+  $('#modalArtifactsSection').style.display = (arts.artifacts || []).length ? 'block' : 'none';
+  $('#modalArtifacts').innerHTML = '';
+  for (const a of arts.artifacts || []) {
+    for (const f of a.files || []) {
+      const row = document.createElement('div');
+      row.className = 'modal-artifact';
+      const link = document.createElement('a');
+      link.className = 'artifact-file';
+      link.textContent = `${a.step}/${f}`;
+      link.href = `/api/jobs/${id}/artifact/download?step=${a.step}&file=${encodeURIComponent(f)}`;
+      link.target = '_blank';
+      row.appendChild(link);
+      if (/\.html?$/i.test(f)) {
+        const run = document.createElement('a');
+        run.className = 'artifact-file'; run.textContent = '▶ Kör';
+        run.href = link.href; run.target = '_blank';
+        row.appendChild(run);
+      }
+      if (/\.(txt|md|js|mjs|ts|json|html|css|py|sh|yaml|xml|toml|csv|log)$/i.test(f)) {
+        const btn = document.createElement('button');
+        btn.className = 'modal-btn';
+        btn.style.padding = '4px 10px';
+        btn.style.fontSize = '11.5px';
+        btn.textContent = 'Förhandsvisa';
+        btn.onclick = () => previewArtifact(id, a.step, f);
+        row.appendChild(btn);
+      }
+      $('#modalArtifacts').appendChild(row);
+    }
+  }
+  try {
+    const events = await api(`/api/jobs/${id}/events-log`);
+    renderTimeline(events);
+  } catch { $('#modalTimeline').innerHTML = '<span class="hint">Inga händelser.</span>'; }
+
+  const addAction = (label, fn) => {
+    const b = document.createElement('button');
+    b.className = 'modal-btn';
+    b.textContent = label;
+    b.onclick = fn;
+    $('#modalActions').appendChild(b);
+  };
+  addAction('Kopiera ID', () => copyText(id));
+  if (state.error) addAction('Kopiera fel', () => copyText(state.error));
+  if (state.status === 'error') addAction('Retry', () => retryJob(id).then(r => r && openModal(r.id)));
+  if (['done', 'error'].includes(state.status)) addAction('Kör igen', () => cloneJob(id));
+  if (state.status === 'done') { addAction('Spara artefakter', () => exportJobArtifacts(id)); addAction('Redigera app', () => startEdit(id)); }
+  if (state.plan || state.artifacts) addAction('Spara allt', () => saveAll(id));
+  if (state.plan) addAction('Spara plan', () => savePlan(id));
+  if (state.planOnly && state.status === 'planned') {
+    addAction('Generera ny plan', () => regeneratePlan(id));
+    addAction('Starta jobbet', async () => { await api(`/api/jobs/${id}/approve`, { method: 'POST' }); closeModal(); openJob(id); });
+  }
+  if (['queued', 'running', 'planned'].includes(state.status)) addAction('⏹ Stoppa jobb', async () => {
+    try { await api(`/api/jobs/${id}/cancel`, { method: 'POST' }); showBanner('Jobbet stoppades.'); }
+    catch (e) { showBanner('Kunde inte stoppa: ' + e.message); }
+    refreshModal(id);
+    refreshHistory();
+    if (activeJob === id) openJob(id).catch(() => {});
+  });
+  addAction('Radera', async () => {
+    if (confirm('Radera detta jobb?')) {
+      await api(`/api/jobs/${id}`, { method: 'DELETE' });
+      closeModal();
+      refreshHistory();
+    }
+  });
+  if (['queued', 'running', 'planned'].includes(state.status)) {
+    modalTimer = setInterval(() => refreshModal(id), 2500);
+  }
+}
+
+// ---------- history ----------
+function statusClass(s) { return { queued: 'run', running: 'run', planned: 'warn', done: 'ok', error: 'bad', cancelled: 'warn' }[s] || 'idle'; }
+function fmtTime(d) { return d ? new Date(d).toLocaleString('sv') : '—'; }
+function fmtDuration(ms) {
+  if (!ms || ms < 0) return '—';
+  const s = Math.floor(ms / 1000);
+  if (s < 60) return s + 's';
+  const m = Math.floor(s / 60), r = s % 60;
+  if (m < 60) return m + 'm ' + r + 's';
+  const h = Math.floor(m / 60); return h + 'h ' + (m % 60) + 'm';
+}
+function jobDuration(state) {
+  if (!state) return '—';
+  const start = state.startedAt ? new Date(state.startedAt).getTime() : (state.createdAt ? new Date(state.createdAt).getTime() : null);
+  if (!start) return '—';
+  const end = state.finishedAt ? new Date(state.finishedAt).getTime() : Date.now();
+  return fmtDuration(end - start);
+}
+async function autoTrackActive(jobs) {
+  const active = jobs.find(j => ['queued', 'running', 'planned'].includes(j.status));
+  if (!active || (activeJob && activeJob !== active.id)) return;
+  try {
+    const st = await api(`/api/jobs/${active.id}`);
+    const total = st.plan && Array.isArray(st.plan.steps) ? st.plan.steps.length : 0;
+    const evs = await api(`/api/jobs/${active.id}/events-log`).catch(() => []);
+    const lastDone = evs.map(e => e.type).lastIndexOf('step_done');
+    const recent = evs.slice(lastDone + 1);
+    progressBoost = 0;
+    const byType = { step_start: 0.2, review: 0.5, artifact: 0.6, debug: 0.7, completion_check: 0.9 };
+    const byPhase = { review: 0.5, replanning: 0.8, workerfix: 0.85, testing: 0.95 };
+    for (const e of recent) {
+      if (byType[e.type]) progressBoost = Math.max(progressBoost, byType[e.type]);
+      if (byPhase[e.phase]) progressBoost = Math.max(progressBoost, byPhase[e.phase]);
+    }
+    const back = evs.slice(lastDone + 1).some(e => (e.type === 'completion_check' && e.ok === false) || (e.type === 'status' && ['replanning', 'workerfix'].includes(e.phase)));
+    if (back) showLoopBack('↩ Uppgiften går tillbaka i ledet – Worker bygger om'); else clearLoopBack();
+    setProgress(total, (st.steps || []).length, st.status);
+    renderPipeline(statusToKey(st.status, st), st.status);
+  } catch {}
+}
+async function refreshHistory() {
+  try {
+    const { jobs } = await api('/api/jobs');
+    const q = ($('#jobFilter').value || '').toLowerCase().trim();
+    const favs = new Set(JSON.parse(localStorage.getItem('mm-favs') || '[]'));
+    const favOnly = $('#favOnly').checked;
+    const shown = jobs.filter(j => (!favOnly || favs.has(j.id)) &&
+      (!q || [j.id, j.status, j.goal, j.planTitle].some(v => String(v || '').toLowerCase().includes(q))));
+    $('#jobsSec').style.display = jobs.length ? 'block' : 'none';
+    $('#jobsBody').innerHTML = shown.map(j => `
+      <tr data-id="${j.id}" class="${j.id === activeJob ? 'active' : ''}">
+        <td><button class="star" data-fav="${j.id}" title="Favorit">${favs.has(j.id) ? '★' : '☆'}</button><a class="job-link" data-id="${j.id}">${j.id}</a>${localStorage.getItem('mm-note-' + j.id) ? ' <span title="Har anteckning">📝</span>' : ''}</td>
+        <td class="status-${statusClass(j.status)}">${esc(j.status)}${j.error ? ' · ' + esc(j.error.slice(0, 50)) : ''}</td>
+        <td><span class="excerpt" title="${esc(localStorage.getItem('mm-goal-' + j.id) || j.goal || '')}">${esc(localStorage.getItem('mm-goal-' + j.id) || j.goal || '')}</span></td>
+        <td>${j.steps}</td>
+        <td>${j.artifacts || 0}</td>
+        <td>${fmtTime(j.finishedAt || j.createdAt)}<div class="muted" style="font-size:11px">⏱ ${jobDuration(j)}</div></td>
+        <td><button class="icon" data-open="${j.id}">Öppna</button> <button class="icon" data-save="${j.id}">Spara</button><button class="icon" data-rename="${j.id}">✏️</button>${['queued','running','planned'].includes(j.status) ? ` <button class="icon" data-stop="${j.id}">⏹ Stoppa</button>` : ''}${j.status === 'error' ? ` <button class="icon" data-retry="${j.id}">Retry</button>` : ''}${j.status === 'done' ? ` <button class="icon" data-edit="${j.id}">Redigera app</button>` : ''}${['done', 'error'].includes(j.status) ? ` <button class="icon" data-clone="${j.id}">Kör igen</button>` : ''}</td>
+      </tr>`).join('') || '<tr><td colspan="7" class="hint">Inga jobb matchar filtret.</td></tr>';
+    $('#jobsBody').querySelectorAll('[data-fav]').forEach(el => el.addEventListener('click', () => {
+      const id = el.dataset.fav;
+      const s = new Set(JSON.parse(localStorage.getItem('mm-favs') || '[]'));
+      if (s.has(id)) s.delete(id); else s.add(id);
+      localStorage.setItem('mm-favs', JSON.stringify([...s]));
+      refreshHistory();
+    }));
+    $('#jobsBody').querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openModal(el.dataset.open)));
+    $('#jobsBody').querySelectorAll('[data-retry]').forEach(el => el.addEventListener('click', () => retryJob(el.dataset.retry).then(r => r && openModal(r.id))));
+    $('#jobsBody').querySelectorAll('[data-save]').forEach(el => el.addEventListener('click', () => saveAll(el.dataset.save)));
+    $('#jobsBody').querySelectorAll('[data-rename]').forEach(el => el.addEventListener('click', () => {
+      const id = el.dataset.rename;
+      const cur = localStorage.getItem('mm-goal-' + id) || (jobs.find(j => j.id === id)?.goal || '');
+      const next = prompt('Redigera mål/namn för jobbet:', cur);
+      if (next === null) return;
+      localStorage.setItem('mm-goal-' + id, next.trim());
+      refreshHistory();
+      showBanner('Jobbnamn uppdaterat.');
+    }));
+    $('#jobsBody').querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', async () => { await openModal(el.dataset.edit); startEdit(el.dataset.edit); }));
+    $('#jobsBody').querySelectorAll('[data-stop]').forEach(el => el.addEventListener('click', async () => {
+      try { await api(`/api/jobs/${el.dataset.stop}/cancel`, { method: 'POST' }); showBanner('Jobbet stoppades.'); }
+      catch (e) { showBanner('Kunde inte stoppa: ' + e.message); }
+      refreshHistory();
+      if (activeJob === el.dataset.stop) openJob(el.dataset.stop).catch(() => {});
+    }));
+    $('#jobsBody').querySelectorAll('[data-clone]').forEach(el => el.addEventListener('click', () => cloneJob(el.dataset.clone)));
+    $('#jobsBody').querySelectorAll('.job-link').forEach(el => el.addEventListener('click', () => openModal(el.dataset.id)));
+    autoTrackActive(jobs);
+  } catch {}
+}
+
+// ---------- init buttons (must precede action handlers below) ----------
+const actionsRow = $('#actionsRow');
+actionsRow.innerHTML = [
+  `<button id="run" disabled>Skapa jobb</button>`,
+  `<label class="hint"><input type="checkbox" id="preview" /> Visa plan (ej starta)</label>`,
+  `<button id="approve" class="ghost" style="display:none">Starta jobbet</button>`,
+  `<button id="cancel" class="ghost icon" disabled title="Inget jobb att stoppa">⏹ Stoppa jobb</button>`,
+  `<button id="exportArtifacts" class="ghost icon" style="display:none">Exportera artefakter</button>`,
+  `<span class="hint" id="hint">Lokala modeller, inga nätverksanrop.</span>`,
+].join('');
+
+const PRESETS = [
+  ['🌸 Good feelings-app', 'Skapa en liten fristående webbapp som ger good feelings: en stor knapp som visar en slumpmässig positiv affärmation, en blomma som växer för varje klick och en mjuk gradientbakgrund. Leverera en enda index.html.'],
+  ['📝 Markdown-guide', 'Skapa en pedagogisk Markdown-guide med rubrik, tre huvudrubriker, kodexempel och en avslutande checklista. Spara som guide.md och kontrollera att allt är komplett.'],
+  ['🧪 Test-suite', 'Skapa ett litet Node-projekt med en funktion, tillhörande tester (node --test) och en README med körinstruktioner. Kontrollera att testerna går igenom.'],
+];
+$('#presets').innerHTML = PRESETS.map(([label], i) => `<button data-preset="${i}">${esc(label)}</button>`).join('');
+$('#presets').addEventListener('click', e => {
+  const i = e.target.dataset.preset;
+  if (i === undefined) return;
+  $('#goal').value = PRESETS[Number(i)][1];
+  $('#goal').focus();
+  showBanner('Mall insatt – tryck Skapa jobb.');
+});
+
+// ---------- actions ----------
+$('#run').addEventListener('click', async () => {
+  const goal = $('#goal').value.trim();
+  if (goal.length < 4) { showBanner('Skriv en goal åtminstone 4 tecken.'); return; }
+  hideBanner();
+  const planOnly = $('#preview').checked;
+  try {
+    const res = await api('/api/jobs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ goal, planOnly }) });
+    await openJob(res.id);
+    if (planOnly) showBanner('Plan redo. Tryck på "Starta jobbet" för att bygga.');
+  } catch (e) { showBanner(e.message); }
+});
+
+$('#preview').addEventListener('change', e => { $('#run').textContent = e.target.checked ? 'Visa plan' : 'Skapa jobb'; });
+
+$('#approve').addEventListener('click', async () => {
+  if (!activeJob) return;
+  try { await openJob((await api(`/api/jobs/${activeJob}/approve`)).id); }
+  catch (e) { showBanner(e.message); }
+});
+
+$('#cancel').addEventListener('click', async () => {
+  if (!activeJob) return;
+  try {
+    const res = await api(`/api/jobs/${activeJob}/cancel`, { method: 'POST' });
+    const job = res.job || res;
+    updateHero(job);
+    closeES();
+    refreshHistory();
+    showBanner('Jobbet stoppades.');
+  } catch (e) { showBanner('Kunde inte stoppa: ' + e.message); }
+});
+
+async function retryJob(id) {
+  try { return await api(`/api/jobs/${id}/retry`); }
+  catch (e) { showBanner(e.message); return null; }
+}
+
+$('#exportArtifacts').addEventListener('click', () => exportArtifacts());
+$('#modalClose').addEventListener('click', closeModal);
+
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  for (const s of ['planSec', 'stepsSec', 'artifactsSec', 'jobsSec', 'systemSec']) $(`#${s}`).style.display = 'none';
+  $(`#${btn.dataset.tab}Sec`).style.display = 'block';
+}));
+
+// ---------- modal shortcuts ----------
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#jobModal').style.display === 'flex') closeModal(); });
+
+$('#goal').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') $('#run').click(); });
+$('#themeToggle').addEventListener('click', toggleTheme);
+document.addEventListener('keydown', e => {
+  const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+  if (e.key === '/' && !typing) { e.preventDefault(); $('#jobFilter').focus(); }
+  if (e.key === '?' && !typing) { e.preventDefault(); showBanner('Genvägar: Ctrl+Enter = skapa jobb · / = sök i historik · Esc = stäng modal'); }
+});
+
+setInterval(() => { refreshHistory().catch(() => {}); health().catch(() => {}); }, 15000);
+setInterval(() => { if (currentState && ['queued','running','planned'].includes(currentState.status)) $('#jobDuration').textContent = '⏱ ' + jobDuration(currentState); }, 1000);
+setProgress(0, 0, '');
+$('#jobFilter').addEventListener('input', () => refreshHistory());
+$('#favOnly').addEventListener('change', () => refreshHistory());
+$('#exportHistory').addEventListener('click', exportHistory);
+$('#clearFinished').addEventListener('click', clearFinished);
+$('#eventFilters').addEventListener('click', e => {
+  const f = e.target.dataset.filter;
+  if (!f) return;
+  eventFilter = f;
+  $('#eventFilters').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  renderTimeline(currentEvents);
+});
+$('#latestOnly').addEventListener('change', () => { if (activeJob) loadArtifacts(activeJob); });
+setTimeout(() => {
+  const jobFromUrl = new URLSearchParams(location.search).get('job');
+  if (jobFromUrl) openJob(jobFromUrl);
+}, 100);
+health().catch(() => {});
+refreshHistory().catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "title": "Smoke Round 19",
+    "assumptions": [
+      "Game system supports smoke mechanics and visibility reduction",
+      "Map is pre-defined or randomly generated for Round 19"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Assign Smoke Deployment Abilities",
+        "detail": "Give all units (friendly and enemy) the capability to deploy smoke, with varying effectiveness based on unit type.",
+        "acceptance": "All units have smoke deployment ability assigned and can deploy smoke during gameplay."
+      },
+      {
+        "n": 2,
+        "title": "Configure Smoke Conditions",
+        "detail": "Set wind direction and speed to influence smoke spread, and define visibility reduction parameters based on smoke density.",
+        "acceptance": "Wind conditions and visibility settings are properly configured and saved."
+      },
+      {
+        "n": 3,
+        "title": "Deploy Initial Smoke Screens",
+        "detail": "Place smoke screens at strategic locations on the map to obscure vision and create tactical advantages.",
+        "acceptance": "Smoke screens are deployed and visible on the map."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\"title\":\"Smoke Round 19\",\"assumptions\":[\"Game system supports smoke mechanics and visibility reduction\",\"Map is pre-defined or randomly generated for Round 19\"],\"steps\":[{\"title\":\"Deploy Initial Smoke Screens\",\"detail\":\"Place smoke screens at strategic locations on the map to obscure vision and create tactical advantages.\",\"acceptance\":\"Smoke screens are deployed and visible on the map.\"},{\"title\":\"Configure Smoke Conditions\",\"detail\":\"Set wind direction and speed to influence smoke spread, and define visibility reduction parameters based on smoke density.\",\"acceptance\":\"Wind conditions and visibility settings are properly configured and saved.\"},{\"title\":\"Assign Smoke Deployment Abilities\",\"detail\":\"Give all units (friendly and enemy) the capability to deploy smoke, with varying effectiveness based on unit type.\",\"acceptance\":\"All units have smoke deployment ability assigned and can deploy smoke during gameplay.\"}]}"
+}

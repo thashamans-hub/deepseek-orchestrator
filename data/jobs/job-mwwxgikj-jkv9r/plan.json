@@ -1,0 +1,39 @@
+{
+  "plan": {
+    "title": "Markdown Guide Foundation",
+    "assumptions": [
+      "Guide ska vara på svenska",
+      "Tre sektioner krävs: rubrik, beskrivning, checklista",
+      "Filen ska sparas till docs/guide.md",
+      "Innehållet måste verifieras som komplett"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Create Checklist Section",
+        "detail": "Produce the Markdown content for the checklist section: 'Kort checklista för att använda Markdown:\n\n1. Lär känna grunderna: Vanliga markeringar som fetstil (**text**), kursiv (*text*), punktlistor och strecklistor.\n\n2. Installera en Markdown-editor eller förhandsvisare: Använd verktyg som stöder Markdown-syntax för att skriva och testa dina dokument.\n\n3. Skapa din första .md-fil: Spara text i en fil med .md eller .markdown-tillägg.\n\n4. Översätta till HTML: Kontrollera att din Markdown-fil renderas korrekt till HTML.\n\n5. Utforska avancerade funktioner: Som tabeller, länkar, bilder och matematikformatering.'",
+        "acceptance": "The checklist section content has 5 checkable items and is formatted in Markdown"
+      },
+      {
+        "n": 2,
+        "title": "Create Description Section",
+        "detail": "Produce the Markdown content for the description section: 'Markdown är ett enkelt språk för att skriva semantiskt korrekt HTML. Det används för att skapa strukturerad text som kan konverteras till HTML. Den här guiden ger en kort översikt över grunderna i Markdown-syntax och dess användning.'",
+        "acceptance": "The description section content is present and correctly describes Markdown in Swedish"
+      },
+      {
+        "n": 3,
+        "title": "Create Title Section",
+        "detail": "Produce the Markdown content for the title section: '# Markdown Guide'",
+        "acceptance": "The title section content is exactly '# Markdown Guide'"
+      },
+      {
+        "n": 4,
+        "title": "Save Complete Guide",
+        "detail": "Combine the title section, description section, and checklist section into a single Markdown file with the following structure: first the title section, then the description section, and finally the checklist section. Save this file to 'docs/guide.md'.",
+        "acceptance": "The file 'docs/guide.md' exists, contains the complete guide with all three sections, and can be verified by checking that it includes '# Markdown Guide', the description, and the checklist."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Markdown Guide Foundation\",\n  \"assumptions\": [\n    \"Guide ska vara på svenska\",\n    \"Tre sektioner krävs: rubrik, beskrivning, checklista\",\n    \"Filen ska sparas till docs/guide.md\",\n    \"Innehållet måste verifieras som komplett\"\n  ],\n  \"steps\": [\n    {\n      \"title\": \"Create Title Section\",\n      \"detail\": \"Produce the Markdown content for the title section: '# Markdown Guide'\",\n      \"acceptance\": \"The title section content is exactly '# Markdown Guide'\"\n    },\n    {\n      \"title\": \"Create Description Section\",\n      \"detail\": \"Produce the Markdown content for the description section: 'Markdown är ett enkelt språk för att skriva semantiskt korrekt HTML. Det används för att skapa strukturerad text som kan konverteras till HTML. Den här guiden ger en kort översikt över grunderna i Markdown-syntax och dess användning.'\",\n      \"acceptance\": \"The description section content is present and correctly describes Markdown in Swedish\"\n    },\n    {\n      \"title\": \"Create Checklist Section\",\n      \"detail\": \"Produce the Markdown content for the checklist section: 'Kort checklista för att använda Markdown:\\n\\n1. Lär känna grunderna: Vanliga markeringar som fetstil (**text**), kursiv (*text*), punktlistor och strecklistor.\\n\\n2. Installera en Markdown-editor eller förhandsvisare: Använd verktyg som stöder Markdown-syntax för att skriva och testa dina dokument.\\n\\n3. Skapa din första .md-fil: Spara text i en fil med .md eller .markdown-tillägg.\\n\\n4. Översätta till HTML: Kontrollera att din Markdown-fil renderas korrekt till HTML.\\n\\n5. Utforska avancerade funktioner: Som tabeller, länkar, bilder och matematikformatering.'\",\n      \"acceptance\": \"The checklist section content has 5 checkable items and is formatted in Markdown\"\n    },\n    {\n      \"title\": \"Save Complete Guide\",\n      \"detail\": \"Combine the title section, description section, and checklist section into a single Markdown file with the following structure: first the title section, then the description section, and finally the checklist section. Save this file to 'docs/guide.md'.\",\n      \"acceptance\": \"The file 'docs/guide.md' exists, contains the complete guide with all three sections, and can be verified by checking that it includes '# Markdown Guide', the description, and the checklist.\"\n    }\n  ]\n}"
+}

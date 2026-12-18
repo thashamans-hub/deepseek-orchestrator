@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "title": "Create Greet Utility File",
+    "assumptions": [
+      "The 'util' directory exists",
+      "Node.js CommonJS module syntax is used for exporting functions"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Define the greet function",
+        "detail": "Produce the code for the function: function greet(name) { return 'Hello, ' + name; }",
+        "acceptance": "The function correctly returns 'Hello, ' + name for any input string."
+      },
+      {
+        "n": 2,
+        "title": "Export the greet function",
+        "detail": "Add the export statement to the file: exports.greet = greet;",
+        "acceptance": "The file exports the greet function so it can be imported using require."
+      },
+      {
+        "n": 3,
+        "title": "Save the file",
+        "detail": "Create the file 'util/greet.js' with the combined content from the previous steps.",
+        "acceptance": "The file 'util/greet.js' is saved and contains the function and export statement, making it usable in Node.js projects."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Create Greet Utility File\",\n  \"assumptions\": [\n    \"The 'util' directory exists\",\n    \"Node.js CommonJS module syntax is used for exporting functions\"\n  ],\n  \"steps\": [\n    {\n      \"title\": \"Define the greet function\",\n      \"detail\": \"Produce the code for the function: function greet(name) { return 'Hello, ' + name; }\",\n      \"acceptance\": \"The function correctly returns 'Hello, ' + name for any input string.\"\n    },\n    {\n      \"title\": \"Export the greet function\",\n      \"detail\": \"Add the export statement to the file: exports.greet = greet;\",\n      \"acceptance\": \"The file exports the greet function so it can be imported using require.\"\n    },\n    {\n      \"title\": \"Save the file\",\n      \"detail\": \"Create the file 'util/greet.js' with the combined content from the previous steps.\",\n      \"acceptance\": \"The file 'util/greet.js' is saved and contains the function and export statement, making it usable in Node.js projects.\"\n    }\n  ]\n}"
+}

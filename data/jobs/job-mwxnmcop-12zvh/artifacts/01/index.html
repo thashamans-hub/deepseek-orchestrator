@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dagens Glädje</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+        #affirmationButton {
+            font-size: 2em;
+            padding: 1em 2em;
+            cursor: pointer;
+        }
+        #affirmationDisplay {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        #flowerContainer {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button id="affirmationButton">Hämta glädje</button>
+    <div id="affirmationDisplay"></div>
+    <div id="flowerContainer"></div>
+
+    <script>
+        const affirmations = [
+            "Du är mer värdefull än du tror.",
+            "Varje dag är en ny chans att bli bättre.",
+            "Glädje kommer när du tar steg mot dina drömmar.",
+            "Du är mer stark än du kan tro.",
+            "Varje minut är en chans att skapa något fantastiskt."
+        ];
+
+        document.getElementById('affirmationButton').addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * affirmations.length);
+            document.getElementById('affirmationDisplay').innerText = affirmations[randomIndex];
+        });
+    </script>
+</body>
+</html>

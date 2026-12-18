@@ -1,0 +1,11 @@
+# Mr Mega Mind AI
+#
+# No runtime dependencies – everything uses Node's standard library only.
+# Requirements are intentionally empty. Ollama is used locally for models.
+# Verified with Node >= 20 on Windows; see README.md for features and API.
+# Active jobs are snapshotted in data/jobs/<id>/job.json and resumed after restart.
+# API index: GET /api/docs. Keyboard: Ctrl+Enter, /, ?, Esc. Health is cached 10s server-side; UI polls 15s. listModels cached 5s; stale cache on error.
+# Deep link: /?job=<id>. Self-heal: healthcheck.cmd, Systemflik-knapp eller POST /api/system/self-heal. One automatic transport retry resumes from completed steps.
+# Ollama watchdog checks every 30s and restarts after 2 failures; jobTimeoutMs (12 min) aborts stale jobs. Canonical deliverable: artifacts/99/.
+# Worker enforces one canonical index.html for web apps; UI shows live elapsed time in hero/modal/history.
+# Role models: architect (best installed), debugger/tester (fast installed). Event filters + copy buttons + bulk cleanup in UI.

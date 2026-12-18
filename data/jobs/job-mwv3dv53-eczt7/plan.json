@@ -1,0 +1,44 @@
+{
+  "plan": {
+    "title": "Smoke Test Round 21",
+    "assumptions": [
+      "The system under test is accessible.",
+      "Basic testing tools like Python or command-line utilities are available.",
+      "No specific environment details are provided, so general setup is assumed."
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Analyze Test Results",
+        "detail": "Evaluate the captured test results to identify any critical failures and output a summary in text format indicating the number of passed and failed tests.",
+        "acceptance": "A text summary is produced showing the overall stability status, with at least 80% of tests passing."
+      },
+      {
+        "n": 2,
+        "title": "Define Smoke Test Cases",
+        "detail": "Create a JSON file containing the smoke test cases for Round 21. Each test case should include an ID, description, input, expected output, and any dependencies.",
+        "acceptance": "The JSON file is created and contains at least 5 test cases with valid IDs and descriptions."
+      },
+      {
+        "n": 3,
+        "title": "Execute Smoke Tests",
+        "detail": "Run the defined test cases using the environment setup and output the results in a JSON format with status (pass/fail) and any error details.",
+        "acceptance": "All test cases are executed, and the output JSON includes status for each test."
+      },
+      {
+        "n": 4,
+        "title": "Generate Smoke Test Report",
+        "detail": "Compile a comprehensive report including the test cases, their results, and a conclusion on system stability for Round 21. The report should be in Markdown format.",
+        "acceptance": "The Markdown report is complete, contains all test case details and results, and includes a final stability assessment."
+      },
+      {
+        "n": 5,
+        "title": "Set Up Testing Environment",
+        "detail": "Generate a shell script to install required dependencies and configure the environment for smoke testing.",
+        "acceptance": "The shell script runs successfully without errors and prepares the environment."
+      }
+    ]
+  },
+  "degraded": false,
+  "raw": "{\n  \"title\": \"Smoke Test Round 21\",\n  \"assumptions\": [\"The system under test is accessible.\", \"Basic testing tools like Python or command-line utilities are available.\", \"No specific environment details are provided, so general setup is assumed.\"],\n  \"steps\": [\n    {\n      \"title\": \"Define Smoke Test Cases\",\n      \"detail\": \"Create a JSON file containing the smoke test cases for Round 21. Each test case should include an ID, description, input, expected output, and any dependencies.\",\n      \"acceptance\": \"The JSON file is created and contains at least 5 test cases with valid IDs and descriptions.\"\n    },\n    {\n      \"title\": \"Set Up Testing Environment\",\n      \"detail\": \"Generate a shell script to install required dependencies and configure the environment for smoke testing.\",\n      \"acceptance\": \"The shell script runs successfully without errors and prepares the environment.\"\n    },\n    {\n      \"title\": \"Execute Smoke Tests\",\n      \"detail\": \"Run the defined test cases using the environment setup and output the results in a JSON format with status (pass/fail) and any error details.\",\n      \"acceptance\": \"All test cases are executed, and the output JSON includes status for each test.\"\n    },\n    {\n      \"title\": \"Analyze Test Results\",\n      \"detail\": \"Evaluate the captured test results to identify any critical failures and output a summary in text format indicating the number of passed and failed tests.\",\n      \"acceptance\": \"A text summary is produced showing the overall stability status, with at least 80% of tests passing.\"\n    },\n    {\n      \"title\": \"Generate Smoke Test Report\",\n      \"detail\": \"Compile a comprehensive report including the test cases, their results, and a conclusion on system stability for Round 21. The report should be in Markdown format.\",\n      \"acceptance\": \"The Markdown report is complete, contains all test case details and results, and includes a final stability assessment.\"\n    }\n  ]\n}"
+}
